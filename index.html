@@ -180,13 +180,64 @@ select.gs{padding:9px 10px;font-size:14px}
 .hs:hover{background:#ffffff40;box-shadow:0 0 0 2px #fff9}
 .rc.hl{filter:brightness(1.7);box-shadow:inset 0 0 0 2px #fff}
 .rchip{transition:opacity .7s .4s}.rchip.lost{opacity:0}.rchip.won{box-shadow:0 0 0 3px #4ade80,0 0 14px #4ade80,0 2px 0 #7a5a14}
+/* craps */
+#crw{display:none;flex-direction:column;overflow-y:auto;min-height:0;padding:0 8px 6px}
+#c3top{position:relative;width:100%;max-width:700px;margin:0 auto;flex:none}
+#c3w{position:relative;border-radius:18px;overflow:hidden;background:#0a0f0c;box-shadow:0 10px 30px #000a;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#c3w.drag{cursor:grabbing}
+#c3{display:block;width:100%;aspect-ratio:1.5;touch-action:none}
+#c3w.loading::after{content:'Loading the dice…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff9;font-weight:700;background:#0a0f0c}
+#carrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#carrow line{stroke:var(--gold);stroke-width:5;stroke-linecap:round;opacity:0;filter:drop-shadow(0 1px 4px #000)}
+#c3w.drag #carrow line{opacity:.95}
+#cmeter{position:absolute;left:14px;right:14px;bottom:10px;height:9px;border-radius:5px;background:#0009;opacity:0;transition:opacity .15s}
+#c3w.drag #cmeter{opacity:1}
+#cmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4ade80,#facc15,#ef4444);border-radius:5px}
+#cpuck{position:absolute;right:10px;top:10px;width:60px;height:60px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05;box-shadow:0 4px 12px #000a;transition:background .3s,color .3s,transform .3s}
+#cpuck b{font-size:15px}#cpuck span{font-size:11px;opacity:.8}
+#cpuck.on{background:#f4f1e6;color:#111;border:3px solid #111}#cpuck.off{background:#111;color:#eee;border:3px solid #fff6}
+#chist{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:3px}
+#chist i{display:block;width:26px;height:20px;border-radius:5px;font:800 11px/20px Manrope,sans-serif;text-align:center;font-style:normal;color:#fff;background:#0009;border:1px solid #fff3;animation:pop .35s ease-out both}
+#chist i.s7{background:#8e2b20}#chist i.cp{background:#3a3a3a}#chist i.ok{background:#166534}
+#cshoot{position:absolute;left:0;right:0;top:10px;text-align:center;pointer-events:none;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 4px #000}
+#cstat{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none}
+#cstat span{display:inline-block;background:#000d;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:12px;font-weight:800;font-size:15px;animation:pop .35s ease-out both}
+#cstat em{font-style:normal}#cstat em.w{color:#86efac}#cstat em.l{color:#fca5a5}
+#chint{position:absolute;left:0;right:0;padding:0 72px;top:32px;text-align:center;font-size:11px;opacity:.7;pointer-events:none}
+#cfb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse,#116c3e,#093a22)}
+.dflat{position:relative;width:90px;height:90px;border-radius:16px;background:linear-gradient(145deg,#df3a2c,#9f1b14);box-shadow:0 8px 16px #0009}
+.dflat i{position:absolute;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff}
+#cright{width:100%;max-width:760px;margin:0 auto;flex:none}
+#cpl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 6px}
+.rpp.shooter{border-color:#ffdf8a}.dicon{margin-right:4px}
+#ctw{position:relative;overflow-x:auto;margin:6px auto 0;width:100%;padding-bottom:4px}
+@media(min-width:1120px){#crw{flex-direction:row;align-items:center;justify-content:center;gap:18px}#c3top{margin:0;width:50%;max-width:700px}#cright{margin:0;flex:1;max-width:640px;min-width:520px}}
+#ctable{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;min-width:520px;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#0a3a24;border:2px solid #d8b45a55;border-radius:10px;padding:5px}
+.cc{position:relative;background:#0e5a34;border:1px solid #fff4;border-radius:6px;min-height:44px;padding:3px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#eef6ef;transition:filter .15s,box-shadow .2s}
+.cc:hover{filter:brightness(1.22)}
+.cc .cl{font-weight:800;font-size:14px;letter-spacing:.02em}.cc .cs{font-size:10px;opacity:.72;font-weight:600}
+.cc.num{min-height:66px;background:#0b4a2b}.cc.num .cl{font-size:22px}
+.cc.dk{background:#16271e}.cc.field{background:#0c4a2c}.cc.prop{background:#0a3a24;min-height:48px}.cc.prop .cl{font-size:12px}.cc.hard{background:#143a2b}
+.cc .ct{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:3px;pointer-events:none;max-width:100%}
+.tk{display:inline-block;min-width:26px;text-align:center;padding:0 7px;border-radius:999px;font:800 11px/18px Manrope,sans-serif;color:#2a1d05;background:radial-gradient(circle at 35% 30%,#ffe9a5,var(--gold) 60%,#b98a22);border:2px dashed #fff9;box-shadow:0 2px 0 #7a5a14,0 3px 6px #0008;transition:opacity .6s}
+.tk.o{background:radial-gradient(circle at 35% 30%,#bfe0ff,#4a8fe0 60%,#2a5aa0);color:#fff;box-shadow:0 2px 0 #1d3f73,0 3px 6px #0008}
+.tk.od{background:radial-gradient(circle at 35% 30%,#bff5cf,#35b36a 60%,#1f7a47);color:#06240f;box-shadow:0 2px 0 #14522f,0 3px 6px #0008}
+.tk.od.o{background:radial-gradient(circle at 35% 30%,#d4e8ff,#6aa5e8 60%,#3a68a8);color:#fff}
+.tk.cm{background:radial-gradient(circle at 35% 30%,#ffb3a8,#d1432f 55%,#8a2a1c);color:#fff;box-shadow:0 2px 0 #5c1a10,0 3px 6px #0008}
+.tk.dcm{background:radial-gradient(circle at 35% 30%,#666,#2a2a2a 60%,#111);color:var(--gold);box-shadow:0 2px 0 #000,0 3px 6px #0008}
+.tk.cm.o,.tk.dcm.o{outline:2px solid #4a8fe0}
+.tk.lost{opacity:0}.tk.won{box-shadow:0 0 0 3px #4ade80,0 0 14px #4ade80}
+.cc.pt::before{content:'ON';position:absolute;top:3px;left:3px;background:#f4f1e6;color:#111;border-radius:50%;width:24px;height:24px;font:800 10px/24px Manrope,sans-serif;text-align:center;box-shadow:0 2px 6px #000a}
+.cc.hit{box-shadow:0 0 0 3px #fff,0 0 18px 4px var(--gold);z-index:3;animation:pulse 1s ease-in-out 3}
+.pw{font-size:12px;display:flex;align-items:center;gap:6px;opacity:.9}.pw input{width:120px}
+@media(max-width:640px){#ctable{min-width:0;gap:3px;padding:3px}.cc{padding:2px;min-height:38px}.cc .cl{font-size:11px}.cc.num{min-height:54px}.cc.num .cl{font-size:17px}.cc .cs{font-size:8px}.cc.prop .cl{font-size:9.5px}.tk{padding:0 4px;font-size:10px;min-width:20px;line-height:16px}#cpuck{width:50px;height:50px}.cc.pt::before{width:18px;height:18px;font-size:8px;line-height:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <section id="home" class="screen on">
   <h1>Table Code<br>Poker</h1>
-  <p class="sub">Texas Hold’em, Blackjack and Roulette. Play solo against the computer, or create a table and share the four-letter code with friends.</p>
+  <p class="sub">Texas Hold’em, Blackjack, Roulette and Craps. Play solo against the computer, or create a table and share the four-letter code with friends.</p>
   <div class="box">
     <div class="bankrow"><span>Your bankroll: <b id="bank"></b> chips</span><span><button class="q" id="cheatBtn">Code</button> <button class="q" id="resetBtn">Reset</button></span></div>
     <input id="name" placeholder="Your name" maxlength="14" autocomplete="off">
@@ -195,7 +246,7 @@ select.gs{padding:9px 10px;font-size:14px}
     <input id="code-in" placeholder="CODE" maxlength="4" autocomplete="off">
     <button class="btn" id="join">Join table</button>
     <div class="or">or play on your own</div>
-    <div style="display:flex;gap:8px"><select id="gsel" class="gs" aria-label="Game"><option value="holdem">Texas Hold’em</option><option value="blackjack">Blackjack</option><option value="roulette">Roulette</option></select><button class="q" id="homeRules" aria-label="How to play">? Rules</button></div>
+    <div style="display:flex;gap:8px"><select id="gsel" class="gs" aria-label="Game"><option value="holdem">Texas Hold’em</option><option value="blackjack">Blackjack</option><option value="roulette">Roulette</option><option value="craps">Craps</option></select><button class="q" id="homeRules" aria-label="How to play">? Rules</button></div>
     <div style="display:flex;gap:8px"><select id="bots" aria-label="Number of opponents"><option value="0">0 bots</option><option value="1">1 bot</option><option value="2">2 bots</option><option value="3" selected>3 bots</option><option value="4">4 bots</option><option value="5">5 bots</option><option value="7">7 bots</option></select><button class="btn" id="solo" style="flex:1">Play solo</button></div>
     <div id="status" role="status"></div>
   </div>
@@ -251,6 +302,11 @@ select.gs{padding:9px 10px;font-size:14px}
     <div id="rright"><div id="rpl"></div>
     <div id="rtw"><div id="rtable"><div id="rchips"></div></div></div></div>
   </div>
+  <div class="wrap" id="crw">
+    <div id="c3top"><div id="c3w"><canvas id="c3"></canvas><div id="cfb"></div><svg id="carrow"><line x1="0" y1="0" x2="0" y2="0"/></svg><div id="cmeter"><i></i></div>
+      <div id="cpuck" class="off"><b>OFF</b><span>come-out</span></div><div id="chist"></div><div id="cshoot"></div><div id="cstat"></div><div id="chint"></div></div></div>
+    <div id="cright"><div id="cpl"></div><div id="ctw"><div id="ctable"></div></div></div>
+  </div>
   <div id="emo"></div>
   <div id="controls"></div>
 </section>
@@ -263,7 +319,8 @@ const BB=20,SB=10,START=1000,MAXP=8;
 const GAMES={
   holdem:{name:'Texas Hold’em',kind:'poker',max:8,min:2},
   blackjack:{name:'Blackjack',kind:'bj',max:7,min:1},
-  roulette:{name:'Roulette',kind:'rou',max:8,min:1}};
+  roulette:{name:'Roulette',kind:'rou',max:8,min:1},
+  craps:{name:'Craps',kind:'crp',max:8,min:1}};
 const HOLD_ST=['preflop','flop','turn','river'],PBET=HOLD_ST;
 const STREET_NAME={preflop:'Pre-flop',flop:'Flop',turn:'Turn',river:'River'};
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||/[?&]rm\b/.test(location.search);
@@ -289,7 +346,7 @@ function beep(f,d=.12,type='sine',vol=.05,at=0){
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
     o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}
 }
-const SND={turn(){beep(660,.1);beep(880,.14,'sine',.05,.1)},deal(){beep(300,.05,'square',.03)},chip(){beep(1200,.04,'triangle',.05)},win(){[523,659,784,1046].forEach((f,i)=>beep(f,.16,'triangle',.05,i*.09))},fold(){beep(180,.1,'sawtooth',.03)}};
+const SND={turn(){beep(660,.1);beep(880,.14,'sine',.05,.1)},deal(){beep(300,.05,'square',.03)},chip(){beep(1200,.04,'triangle',.05)},win(){[523,659,784,1046].forEach((f,i)=>beep(f,.16,'triangle',.05,i*.09))},fold(){beep(180,.1,'sawtooth',.03)},dice(v,k){const s=Math.min(1,v/45);beep((k===2?110:k===1?420:260)+Math.random()*140,.045,'square',.012+.03*s)}};
 
 /* ---------- hand evaluation ---------- */
 function score5(cs){
@@ -542,10 +599,194 @@ function rouRun(seed,american,params,max){
   return S;
 }
 
+/* ---------- Craps: 3D rigid-body dice physics (deterministic: only + - * / sqrt floor and an integer PRNG,
+   so every browser produces the exact same roll from the same seed) ----------
+   Units: one die = 1 unit wide. x = across the table, y = up, z = toward the shooter (the back wall is at z = -ZW).
+   Each die is a rounded cube (mass 1, inertia m*s^2/6). It touches the world with 26 small spheres (corners, edge middles,
+   face centres) so flat faces rest flat and corners/edges bounce like real rounded casino dice. */
+const CR={dt:1/240,g:150,h:.5,r:.09,hi:.41,XW:6.5,ZF:15,ZW:15,CY:16,ps:1.3,ph:.5,iter:12,
+  eFelt:.62,eWall:.8,eRail:.42,eDie:.5,mFelt:.32,mWall:.45,mRail:.4,mDie:.35,invI:6,
+  TMAX:14,RESTN:72};
+const CR_LAT=(()=>{const a=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)if(i||j||k)a.push([i*CR.hi,j*CR.hi,k*CR.hi]);return a})();
+const CR_FACE=[[3,4],[1,6],[2,5]]; /* [+axis,-axis] values for local x,y,z (opposite faces add to 7) */
+function crRotM(q){
+  const w=q[0],x=q[1],y=q[2],z=q[3];
+  return[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y),
+         2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x),
+         2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)];
+}
+function crRand(S){S.rs=(S.rs+0x6D2B79F5)|0;let t=Math.imul(S.rs^(S.rs>>>15),1|S.rs);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}
+function crQuat(S){ /* random orientation */
+  for(;;){const a=crRand(S)*2-1,b=crRand(S)*2-1,c=crRand(S)*2-1,d=crRand(S)*2-1,n=a*a+b*b+c*c+d*d;if(n>.0001&&n<=1){const l=Math.sqrt(n);return[a/l,b/l,c/l,d/l]}}
+}
+/* the shooter chooses strength (0..1000) and aim (-1000..1000); everything else comes from the seed */
+function crpInit(par){
+  const S={rs:(par.seed^0x2f6b9d1d)|0,t:0,n:0,rest:0,fix:0,done:false,wall:0,hits:0,ev:[],d:[]};
+  for(let i=0;i<4;i++)crRand(S);
+  const pw=Math.max(0,Math.min(1000,Math.round(par.pw)))/1000,aim=Math.max(-1000,Math.min(1000,Math.round(par.aim)))/1000;
+  const sp=36+pw*24,ang=aim*.2;
+  for(let k=0;k<2;k++){
+    const q=crQuat(S);
+    const x=(k?1:-1)*(.75+crRand(S)*.3)+aim*.8,y=3+crRand(S)*.8+k*.15,z=CR.ZF-2.2+crRand(S)*.8;
+    const sj=sp+(crRand(S)-.5)*5,aj=ang+(crRand(S)-.5)*.07;
+    const vx=sj*aj,vz=-sj,vy=2+crRand(S)*7;
+    const w=[(crRand(S)-.5)*60,(crRand(S)-.5)*60,(crRand(S)-.5)*60];
+    S.d.push({p:[x,y,z],q,v:[vx,vy,vz],w,R:crRotM(q),still:0});
+  }
+  return S;
+}
+/* contact list for the current positions */
+function crContacts(S){
+  const C=[],r=CR.r,D=S.d,ps=CR.ps,ph=CR.ph,kk=2*ph/ps,nn=Math.sqrt(1+kk*kk);
+  const add=(a,b,nx,ny,nz,ax,ay,az,bx,by,bz,dep,e,mu)=>C.push({a,b,nx,ny,nz,ax,ay,az,bx,by,bz,dep,e,mu});
+  for(let i=0;i<2;i++){
+    const d=D[i],R=d.R,p=d.p;
+    for(let li=0;li<26;li++){
+      const l=CR_LAT[li],rx=R[0]*l[0]+R[1]*l[1]+R[2]*l[2],ry=R[3]*l[0]+R[4]*l[1]+R[5]*l[2],rz=R[6]*l[0]+R[7]*l[1]+R[8]*l[2];
+      const px=p[0]+rx,py=p[1]+ry,pz=p[2]+rz;
+      if(py<r)add(i,-1,0,1,0,rx,ry-r,rz,0,0,0,r-py,CR.eFelt,CR.mFelt);
+      if(py>CR.CY-r)add(i,-1,0,-1,0,rx,ry+r,rz,0,0,0,py-(CR.CY-r),.3,.3);
+      if(px>CR.XW-r)add(i,-1,-1,0,0,rx+r,ry,rz,0,0,0,px-(CR.XW-r),CR.eRail,CR.mRail);
+      else if(px<-CR.XW+r)add(i,-1,1,0,0,rx-r,ry,rz,0,0,0,-CR.XW+r-px,CR.eRail,CR.mRail);
+      if(pz>CR.ZF-r)add(i,-1,0,0,-1,rx,ry,rz+r,0,0,0,pz-(CR.ZF-r),CR.eRail,CR.mRail);
+      if(pz-r<-CR.ZW+ph&&py>-.5){ /* pyramid-studded back wall */
+        let u=px-ps*Math.floor(px/ps)-ps/2,v=py-ps*Math.floor(py/ps)-ps/2;
+        const au=u<0?-u:u,av=v<0?-v:v,m=au>av?au:av,zs=-CR.ZW+ph*(1-2*m/ps);
+        const dist=(pz-zs)/nn,dep=r-dist;
+        if(dep>0){
+          let nx=0,ny=0;if(au>=av)nx=u<0?-kk:kk;else ny=v<0?-kk:kk;
+          const ux=nx/nn,uy=ny/nn,uz=1/nn;
+          add(i,-1,ux,uy,uz,rx-ux*r,ry-uy*r,rz-uz*r,0,0,0,dep,CR.eWall,CR.mWall);
+        }
+      }
+    }
+  }
+  /* die against die: each die's sample spheres against the other's rounded core box */
+  const A=D[0],B=D[1],dx=A.p[0]-B.p[0],dy=A.p[1]-B.p[1],dz=A.p[2]-B.p[2];
+  if(dx*dx+dy*dy+dz*dz<3.2){
+    for(let s=0;s<2;s++){
+      const X=s?B:A,Y=s?A:B,xi=s?1:0,yi=s?0:1,RY=Y.R;
+      for(let li=0;li<26;li++){
+        const l=CR_LAT[li],R=X.R;
+        const wx=X.p[0]+R[0]*l[0]+R[1]*l[1]+R[2]*l[2],wy=X.p[1]+R[3]*l[0]+R[4]*l[1]+R[5]*l[2],wz=X.p[2]+R[6]*l[0]+R[7]*l[1]+R[8]*l[2];
+        const ox=wx-Y.p[0],oy=wy-Y.p[1],oz=wz-Y.p[2];
+        const qx=RY[0]*ox+RY[3]*oy+RY[6]*oz,qy=RY[1]*ox+RY[4]*oy+RY[7]*oz,qz=RY[2]*ox+RY[5]*oy+RY[8]*oz;
+        const hi=CR.hi;
+        const cx=qx>hi?hi:qx<-hi?-hi:qx,cy=qy>hi?hi:qy<-hi?-hi:qy,cz=qz>hi?hi:qz<-hi?-hi:qz;
+        let ex=qx-cx,ey=qy-cy,ez=qz-cz,dd=Math.sqrt(ex*ex+ey*ey+ez*ez);
+        if(dd>=2*r)continue;
+        if(dd<1e-6){ /* sample point is inside the core: push out along the nearest face */
+          const ax=qx<0?-qx:qx,ay=qy<0?-qy:qy,az=qz<0?-qz:qz;
+          if(ax>=ay&&ax>=az){ex=qx<0?-1:1;ey=0;ez=0;dd=hi-ax}else if(ay>=az){ex=0;ey=qy<0?-1:1;ez=0;dd=hi-ay}else{ex=0;ey=0;ez=qz<0?-1:1;dd=hi-az}
+          dd=-dd;
+        }else{ex/=dd;ey/=dd;ez/=dd}
+        /* normal in world space points from Y toward X */
+        const nx=RY[0]*ex+RY[1]*ey+RY[2]*ez,ny=RY[3]*ex+RY[4]*ey+RY[5]*ez,nz=RY[6]*ex+RY[7]*ey+RY[8]*ez;
+        const dep=2*r-dd;
+        /* contact point: on Y's rounded surface */
+        const cwx=Y.p[0]+RY[0]*cx+RY[1]*cy+RY[2]*cz+nx*r,cwy=Y.p[1]+RY[3]*cx+RY[4]*cy+RY[5]*cz+ny*r,cwz=Y.p[2]+RY[6]*cx+RY[7]*cy+RY[8]*cz+nz*r;
+        add(xi,yi,nx,ny,nz,cwx-X.p[0],cwy-X.p[1],cwz-X.p[2],cwx-Y.p[0],cwy-Y.p[1],cwz-Y.p[2],dep,CR.eDie,CR.mDie);
+      }
+    }
+  }
+  return C;
+}
+function crpStep(S){
+  if(S.done)return;
+  const dt=CR.dt,D=S.d,C=crContacts(S),iI=CR.invI;
+  for(const b of D){b.v[1]-=CR.g*dt;const dm=1-.35*dt;b.w[0]*=dm;b.w[1]*=dm;b.w[2]*=dm}
+  /* prepare contacts */
+  for(const c of C){
+    const A=D[c.a],B=c.b>=0?D[c.b]:null;
+    const vax=A.v[0]+A.w[1]*c.az-A.w[2]*c.ay,vay=A.v[1]+A.w[2]*c.ax-A.w[0]*c.az,vaz=A.v[2]+A.w[0]*c.ay-A.w[1]*c.ax;
+    let rvx=vax,rvy=vay,rvz=vaz;
+    if(B){rvx-=B.v[0]+B.w[1]*c.bz-B.w[2]*c.by;rvy-=B.v[1]+B.w[2]*c.bx-B.w[0]*c.bz;rvz-=B.v[2]+B.w[0]*c.by-B.w[1]*c.bx}
+    const vn=rvx*c.nx+rvy*c.ny+rvz*c.nz;
+    c.vn0=vn;
+    /* tangents */
+    let tx,ty,tz;
+    if(Math.abs(c.nx)<.7){tx=0;ty=c.nz;tz=-c.ny}else{tx=-c.nz;ty=0;tz=c.nx}
+    let tl=Math.sqrt(tx*tx+ty*ty+tz*tz);tx/=tl;ty/=tl;tz/=tl;
+    const ux=c.ny*tz-c.nz*ty,uy=c.nz*tx-c.nx*tz,uz=c.nx*ty-c.ny*tx;
+    c.t1x=tx;c.t1y=ty;c.t1z=tz;c.t2x=ux;c.t2y=uy;c.t2z=uz;
+    const kf=(dx,dy,dz)=>{
+      let cx=c.ay*dz-c.az*dy,cy=c.az*dx-c.ax*dz,cz=c.ax*dy-c.ay*dx,k=1+iI*(cx*cx+cy*cy+cz*cz);
+      if(B){cx=c.by*dz-c.bz*dy;cy=c.bz*dx-c.bx*dz;cz=c.bx*dy-c.by*dx;k+=1+iI*(cx*cx+cy*cy+cz*cz)}
+      return k};
+    c.kn=kf(c.nx,c.ny,c.nz);c.k1=kf(tx,ty,tz);c.k2=kf(ux,uy,uz);
+    const bounce=vn<-5?-c.e*vn:0,push=Math.min(2.6/dt*Math.max(c.dep-.004,0)*.1,14);
+    c.bias=Math.max(bounce,push);c.an=0;c.a1=0;c.a2=0;
+    if(vn<-6&&S.ev.length<400)S.ev.push([S.n,-vn,c.b>=0?1:c.nz>.5?2:0]);
+    if(c.b<0&&c.nz>.45&&vn<-6)S.wall++;
+  }
+  const imp=(c,px,py,pz)=>{
+    const A=D[c.a];A.v[0]+=px;A.v[1]+=py;A.v[2]+=pz;
+    A.w[0]+=iI*(c.ay*pz-c.az*py);A.w[1]+=iI*(c.az*px-c.ax*pz);A.w[2]+=iI*(c.ax*py-c.ay*px);
+    if(c.b>=0){const B=D[c.b];B.v[0]-=px;B.v[1]-=py;B.v[2]-=pz;
+      B.w[0]-=iI*(c.by*pz-c.bz*py);B.w[1]-=iI*(c.bz*px-c.bx*pz);B.w[2]-=iI*(c.bx*py-c.by*px)}
+  };
+  const rel=(c,dx,dy,dz)=>{
+    const A=D[c.a];
+    let rx=A.v[0]+A.w[1]*c.az-A.w[2]*c.ay,ry=A.v[1]+A.w[2]*c.ax-A.w[0]*c.az,rz=A.v[2]+A.w[0]*c.ay-A.w[1]*c.ax;
+    if(c.b>=0){const B=D[c.b];rx-=B.v[0]+B.w[1]*c.bz-B.w[2]*c.by;ry-=B.v[1]+B.w[2]*c.bx-B.w[0]*c.bz;rz-=B.v[2]+B.w[0]*c.by-B.w[1]*c.bx}
+    return rx*dx+ry*dy+rz*dz;
+  };
+  for(let it=0;it<CR.iter;it++){
+    for(let ci=0;ci<C.length;ci++){
+      const c=C[ci];
+      /* friction first (limited by the normal force so far), then the normal push */
+      const lim=c.mu*c.an;
+      if(lim>0||it>0){
+        let l1=-rel(c,c.t1x,c.t1y,c.t1z)/c.k1,n1=c.a1+l1;n1=n1>lim?lim:n1<-lim?-lim:n1;l1=n1-c.a1;c.a1=n1;
+        let l2=-rel(c,c.t2x,c.t2y,c.t2z)/c.k2,n2=c.a2+l2;n2=n2>lim?lim:n2<-lim?-lim:n2;l2=n2-c.a2;c.a2=n2;
+        imp(c,c.t1x*l1+c.t2x*l2,c.t1y*l1+c.t2y*l2,c.t1z*l1+c.t2z*l2);
+      }
+      const vn=rel(c,c.nx,c.ny,c.nz);
+      let l=(c.bias-vn)/c.kn,na=c.an+l;if(na<0)na=0;l=na-c.an;c.an=na;
+      imp(c,c.nx*l,c.ny*l,c.nz*l);
+    }
+  }
+  /* integrate */
+  let calm=true;
+  for(const b of D){
+    let vl=b.v[0]*b.v[0]+b.v[1]*b.v[1]+b.v[2]*b.v[2];if(vl>14400){const s=120/Math.sqrt(vl);b.v[0]*=s;b.v[1]*=s;b.v[2]*=s;vl=14400}
+    let wl=b.w[0]*b.w[0]+b.w[1]*b.w[1]+b.w[2]*b.w[2];if(wl>6400){const s=80/Math.sqrt(wl);b.w[0]*=s;b.w[1]*=s;b.w[2]*=s;wl=6400}
+    b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.p[2]+=b.v[2]*dt;
+    const q=b.q,wx=b.w[0],wy=b.w[1],wz=b.w[2],h=.5*dt;
+    const nw=-h*(wx*q[1]+wy*q[2]+wz*q[3]),nx=h*(wx*q[0]+wy*q[3]-wz*q[2]),ny=h*(wy*q[0]+wz*q[1]-wx*q[3]),nz=h*(wz*q[0]+wx*q[2]-wy*q[1]);
+    q[0]+=nw;q[1]+=nx;q[2]+=ny;q[3]+=nz;
+    const l=Math.sqrt(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]);q[0]/=l;q[1]/=l;q[2]/=l;q[3]/=l;
+    b.R=crRotM(q);
+    if(vl>1.2||wl>2.6)calm=false;
+  }
+  S.n++;S.t=S.n*dt;
+  S.rest=calm?S.rest+1:0;
+  if(S.rest>=60){ /* both dice have stopped: are they lying flat? if one is cocked, give it a tiny nudge */
+    let bad=-1;
+    for(let i=0;i<2;i++){const R=D[i].R,m=Math.max(Math.abs(R[3]),Math.abs(R[4]),Math.abs(R[5]));if(m<.985||D[i].p[1]>.7)bad=i}
+    if(bad>=0&&S.fix<8){
+      const b=D[bad];S.fix++;const a=crRand(S)*2-1,c=crRand(S)*2-1;
+      b.v[0]+=a*14;b.v[2]+=c*14;b.v[1]+=22;b.w[0]+=c*25;b.w[2]-=a*25;S.rest=0;
+    }else{S.done=true;for(const b of D){b.v=[0,0,0];b.w=[0,0,0]}}
+  }
+  if(S.t>CR.TMAX&&!S.done){S.done=true;for(const b of D){b.v=[0,0,0];b.w=[0,0,0]}}
+}
+function crpFace(d){
+  const R=d.R;let bi=0,bv=0,bs=1;
+  for(let i=0;i<3;i++){const v=R[3+i];const a=v<0?-v:v;if(a>bv){bv=a;bi=i;bs=v<0?-1:1}}
+  return CR_FACE[bi][bs>0?0:1];
+}
+function crpResult(S){return[crpFace(S.d[0]),crpFace(S.d[1])]}
+function crpRun(par){const S=crpInit(par);let k=0;while(!S.done&&k++<CR.TMAX*240+10)crpStep(S);return S}
+/* compact final pose (rounded so it can be sent in a message) */
+function crpPose(S){return S.d.map(b=>[b.p[0],b.p[1],b.p[2],b.q[0],b.q[1],b.q[2],b.q[3]].map(x=>Math.round(x*1e4)/1e4))}
+/* the shooter's throw is turned into a seed + throw numbers by the host */
+function crpSeedPar(seed,pw,aim){return{seed:seed|0,pw:Math.max(0,Math.min(1000,Math.round(+pw||0))),aim:Math.max(-1000,Math.min(1000,Math.round(+aim||0)))}}
+
 /* ---------- host: game engine (shared core + poker variants) ---------- */
 function mkP(id,name,conn,chips=START){return{id,name,conn,chips,hand:[],bet:0,total:0,folded:false,allIn:false,inHand:false,acted:false,noRaise:false,connected:true,show:false,handName:'',score:0,pid:null,lastSeen:Date.now(),bot:false,leaving:false,rebuy:false,
-  hands:[],hi:0,bjBet:0,lastBet:0,ins:0,insAns:null,ready:false,net:0,rb:[],rstack:[],rlast:[]}}
-function newG(game){return{game:GAMES[game]?game:'holdem',pend:null,us:false,players:[],phase:'lobby',deck:[],board:[],dealerId:null,dealer:-1,turn:-1,currentBet:0,minRaise:BB,log:[],result:null,deadline:0,hand:0,cheat:false,ledger:{},nid:0,acts:0,sbId:null,bbId:null,lastEmo:{},shoe:null,dealerCards:[],dHide:true,rou:null,rhist:[]}}
+  hands:[],hi:0,bjBet:0,lastBet:0,ins:0,insAns:null,ready:false,net:0,rb:[],rstack:[],rlast:[],cb:[],cstack:[],clast:[],cres:[],note:null}}
+function newG(game){return{game:GAMES[game]?game:'holdem',pend:null,us:false,players:[],phase:'lobby',deck:[],board:[],dealerId:null,dealer:-1,turn:-1,currentBet:0,minRaise:BB,log:[],result:null,deadline:0,hand:0,cheat:false,ledger:{},nid:0,acts:0,sbId:null,bbId:null,lastEmo:{},shoe:null,dealerCards:[],dHide:true,rou:null,rhist:[],cr:null}}
 const gk=()=>GAMES[G.game].kind;
 const maxPl=()=>GAMES[G.game].max;
 function addLog(m){G.log.push(m);if(G.log.length>40)G.log.shift()}
@@ -584,6 +825,14 @@ function viewFor(me){
       rebuy:p.id===me.id?p.rebuy:undefined}));
     const mp=G.players[G.turn];
     if(mp&&mp.id===me.id&&G.phase==='play')v.opts=bjOpts(mp);
+  }else if(k==='crp'){
+    const cr=G.cr||{point:null,hist:[]};
+    v.cr={point:cr.point,shooter:cr.shooter||null,hist:cr.hist,ev:cr.ev||'',
+      roll:(G.phase==='croll'||G.phase==='showdown')&&cr.roll?{seed:cr.roll.seed,pw:cr.roll.pw,aim:cr.roll.aim,res:cr.roll.res,fin:cr.roll.fin,id:cr.roll.id,el:Date.now()-cr.roll.t0}:null,
+      pend:!!cr.pend};
+    v.note=me.note;
+    v.players=G.players.map(p=>({id:p.id,name:p.name,bot:p.bot,chips:p.chips,inHand:p.inHand,connected:p.connected,leaving:p.leaving,ready:p.ready,net:p.net,
+      cb:p.cb,tbl:crpOnTable(p),cres:G.phase==='showdown'?p.cres:[],clast:p.id===me.id?p.clast:undefined,rebuy:p.id===me.id?p.rebuy:undefined}));
   }else{
     v.hist=G.rhist;v.rou=(G.phase==='rspin'||G.phase==='showdown')&&G.rou?{seed:G.rou.seed,params:G.rou.params,us:G.rou.us,result:G.rou.result,id:G.rou.id,el:Date.now()-G.rou.t0}:null;
     v.players=G.players.map(p=>({id:p.id,name:p.name,bot:p.bot,chips:p.chips,inHand:p.inHand,connected:p.connected,leaving:p.leaving,rb:p.rb,ready:p.ready,net:p.net,rebuy:p.id===me.id?p.rebuy:undefined}));
@@ -630,7 +879,7 @@ function onConn(conn){
 }
 function gameMsg(p,m){
   if(!G)return;
-  if(m.g==='bj')bjMsg(p,m);else if(m.g==='rou')rouMsg(p,m);
+  if(m.g==='bj')bjMsg(p,m);else if(m.g==='rou')rouMsg(p,m);else if(m.g==='crp')crpMsg(p,m);
 }
 function maybeAutoStart(){
   if(G.phase==='lobby'&&G.hand>0&&G.players.filter(x=>x.connected&&!x.leaving).length>=GAMES[G.game].min){clearTimeout(G.nextT);G.nextT=setTimeout(startHand,D(1500))}
@@ -662,6 +911,7 @@ function drop(p,conn){
     if(G.phase==='insure'&&p.insAns===null){p.insAns=false;bjInsCheck()}
     if(G.phase==='bet')bjMaybeDeal();
   }else if(k==='rou'&&G.phase==='rbet')rouMaybeSpin();
+  else if(k==='crp'&&G.phase==='cbet')crpMaybeRoll();
   broadcast();
 }
 const betting=()=>PBET.includes(G.phase);
@@ -684,6 +934,12 @@ function setGame(g){
     clearTimeout(G.turnT);clearTimeout(G.botT);
     startHand();return true;
   }
+  if(solo&&((gk()==='crp'&&G.phase==='cbet')||(gk()==='bj'&&G.phase==='bet')||(gk()==='rou'&&G.phase==='rbet'))){
+    if(gk()==='rou')G.players.forEach(p=>{p.rb.forEach(b=>p.chips+=b.a);p.rb=[];p.rstack=[]});
+    /* alone at the table and still betting: nobody is waiting, so switch right away (craps bets are given back by startHand, roulette bets here) */
+    clearTimeout(G.turnT);clearTimeout(G.botT);G.phase='lobby';
+    startHand();return true;
+  }
   broadcast();return true;
 }
 
@@ -692,17 +948,19 @@ function startHand(){
   if(!G)return;
   clearTimeout(G.nextT);clearTimeout(G.turnT);clearTimeout(G.botT);
   if(G.pend){
-    if(G.players.filter(p=>!p.leaving).length<=GAMES[G.pend].max){G.game=G.pend;G.shoe=null;addLog('Now playing '+GAMES[G.game].name)}
+    if(G.players.filter(p=>!p.leaving).length<=GAMES[G.pend].max){
+      if(GAMES[G.game].kind==='crp'){G.players.forEach(crpRefund);G.cr=null}
+      G.game=G.pend;G.shoe=null;addLog('Now playing '+GAMES[G.game].name)}
     G.pend=null;
   }
   const old=G.players,keep=p=>p.bot?!p.leaving:p.connected&&!p.leaving;
   let nd=null;const oi=old.findIndex(p=>p.id===G.dealerId);
   for(let k=1;k<=old.length;k++){const q=old[(oi+k+old.length)%old.length];if(keep(q)){nd=q.id;break}}
-  old.forEach(p=>{if(!p.bot&&!keep(p))G.ledger[p.pid]=p.chips});
+  old.forEach(p=>{if(!keep(p))crpRefund(p);if(!p.bot&&!keep(p))G.ledger[p.pid]=p.chips});
   G.players=old.filter(keep);
   const kind=gk(),minC=kind==='poker'?1:10;
   G.players.forEach(p=>{
-    if(p.chips<minC){p.chips=START;addLog(p.name+' rebuys '+START)}
+    if(p.chips<minC&&!(kind==='crp'&&crpOnTable(p)>0)){p.chips=START;addLog(p.name+' rebuys '+START)}
     else if(p.rebuy&&p.chips<START){addLog(p.name+' rebuys '+(START-p.chips));p.chips=START}
     p.rebuy=false;
   });
@@ -715,6 +973,7 @@ function startHand(){
   G.hand++;
   if(kind==='bj')return bjStart();
   if(kind==='rou')return rouStart();
+  if(kind==='crp')return crpStart();
   startPoker(nd);
 }
 function startPoker(nd){
@@ -1182,6 +1441,244 @@ function rouSettle(){
   G.phase='showdown';broadcast();G.nextT=setTimeout(startHand,D(6500));
 }
 
+/* ---------- Craps: rules, payouts and bet resolution (pure functions, shared by host and tests) ---------- */
+const CP_ODDS={4:[2,1],10:[2,1],5:[3,2],9:[3,2],6:[6,5],8:[6,5]};      /* true odds paid on pass / come odds */
+const CP_LAY={4:[1,2],10:[1,2],5:[2,3],9:[2,3],6:[5,6],8:[5,6]};       /* true odds paid on don't pass / don't come odds */
+const CP_MAXO={4:3,10:3,5:4,9:4,6:5,8:5};                               /* 3-4-5x odds allowed behind a pass / come bet */
+const CP_PLACE={4:[9,5],10:[9,5],5:[7,5],9:[7,5],6:[7,6],8:[7,6]};
+const CP_HARD={4:7,10:7,6:9,8:9};
+const CP_PROP={any7:[4,s=>s===7,'Any seven'],anyc:[7,s=>s===2||s===3||s===12,'Any craps'],yo:[15,s=>s===11,'Yo (eleven)'],
+  ace:[30,s=>s===2,'Aces (2)'],aj:[15,s=>s===3,'Ace-deuce (3)'],box:[30,s=>s===12,'Boxcars (12)']};
+const CP_POINTS=[4,5,6,8,9,10];
+const crFl=(a,r)=>Math.floor(a*r[0]/r[1]);
+const CRAP_NAME=k=>k==='pass'?'Pass line':k==='dp'?'Don’t pass':k==='come'?'Come':k==='dc'?'Don’t come':k==='field'?'Field':CP_PROP[k]?CP_PROP[k][2]:/^p\d+$/.test(k)?'Place '+k.slice(1):/^h\d+$/.test(k)?'Hard '+k.slice(1):k;
+function crpValidKey(k){
+  if(k==='pass'||k==='dp'||k==='come'||k==='dc'||k==='field'||CP_PROP[k])return true;
+  const m=/^([ph])(\d+)$/.exec(k);if(!m)return false;const n=+m[2];
+  return m[1]==='p'?CP_POINTS.includes(n):!!CP_HARD[n];
+}
+/* the largest odds bet allowed behind this bet */
+function crpMaxOdds(b){
+  if(b.pt==null)return 0;
+  return(b.k==='pass'||b.k==='come')?b.a*CP_MAXO[b.pt]:b.a*6;
+}
+/* point after a roll */
+function crpNextPoint(point,s){
+  if(point===null)return CP_POINTS.includes(s)?s:null;
+  return(s===point||s===7)?null:point;
+}
+function crpEvent(point,s){
+  if(point===null)return s===7||s===11?'natural':s===2||s===3||s===12?'craps':'point';
+  return s===point?'made':s===7?'sevenout':'';
+}
+/* Resolve every bet of one player for a roll. Returns {keep:[bets that stay], back, win, lost, rows:[...] }.
+   cash change = back + win; net result = win - lost */
+function crpResolve(bets,point,d1,d2){
+  const s=d1+d2,hard=d1===d2,co=point===null;
+  const keep=[],rows=[];let back=0,win=0,lost=0;
+  for(const b0 of bets){
+    const b=Object.assign({},b0),A=b.a,O=b.o||0,k=b.k;
+    let res='stay',p=0,bk=0,ls=0,stay=false;
+    const W=()=>{res='win'},L=()=>{res='lose'};
+    if(k==='pass'||k==='come'){
+      if(b.pt==null){
+        if(s===7||s===11){W();p=A;bk=A}
+        else if(s===2||s===3||s===12){L();ls=A}
+        else{stay=true;b.pt=s;res='move'}
+      }else if(s===b.pt){W();p=A+(co?0:crFl(O,CP_ODDS[b.pt]));bk=A+O}
+      else if(s===7){L();ls=A+(co?0:O);bk=co?O:0}
+      else stay=true;
+    }else if(k==='dp'||k==='dc'){
+      if(b.pt==null){
+        if(s===2||s===3){W();p=A;bk=A}
+        else if(s===12){res='push';stay=true}
+        else if(s===7||s===11){L();ls=A}
+        else{stay=true;b.pt=s;res='move'}
+      }else if(s===7){W();p=A+(co?0:crFl(O,CP_LAY[b.pt]));bk=A+O}
+      else if(s===b.pt){L();ls=A+(co?0:O);bk=co?O:0}
+      else stay=true;
+    }else if(k==='field'){
+      if(s===2){W();p=A*2;bk=A}else if(s===12){W();p=A*3;bk=A}
+      else if(s===3||s===4||s===9||s===10||s===11){W();p=A;bk=A}
+      else{L();ls=A}
+    }else if(k[0]==='p'){
+      const n=+k.slice(1);stay=true;
+      if(!co){if(s===n){W();p=crFl(A,CP_PLACE[n])}else if(s===7){L();ls=A;stay=false}}
+    }else if(k[0]==='h'){
+      const n=+k.slice(1);stay=true;
+      if(!co){
+        if(s===7){L();ls=A;stay=false}
+        else if(s===n){if(hard){W();p=A*CP_HARD[n]}else{L();ls=A;stay=false}}
+      }
+    }else if(CP_PROP[k]){
+      if(CP_PROP[k][1](s)){W();p=A*CP_PROP[k][0];bk=A}else{L();ls=A}
+    }
+    back+=bk;win+=p;lost+=ls;
+    if(stay)keep.push(b);
+    rows.push({id:b.id,k,pt:b0.pt==null?null:b0.pt,a:A,o:O,res,p,lost:ls,back:bk});
+  }
+  return{keep,back,win,lost,rows};
+}
+const crpOnTable=p=>(p.cb||[]).reduce((a,b)=>a+b.a+(b.o||0),0);
+function crpBotUnits(b){const pick=[10,10,20,20,50];return pick[rnd(pick.length)]}
+
+/* ---------- Craps (host side) ---------- */
+const CR_TSC=.8;                       /* the dice replay at 80% speed so the tumble is easy to follow */
+const CR_BET_MS=()=>Math.min(TURN_MS,20000)+9000;
+function crpRefund(p){
+  if(!p||!p.cb)return;
+  p.chips+=crpOnTable(p);p.cb=[];p.cstack=[];
+}
+function crpNote(p,m){p.note={n:((p.note&&p.note.n)||0)+1,m}}
+function crpShooterOk(p){return p&&!p.leaving&&(p.bot||p.connected)}
+function crpPickShooter(){
+  const cr=G.cr,pl=G.players;
+  let cur=pl.find(p=>p.id===cr.shooter);
+  if(crpShooterOk(cur)&&!cr.rotate)return;
+  const from=Math.max(0,pl.findIndex(p=>p.id===cr.shooter));
+  for(let k=1;k<=pl.length;k++){const q=pl[(from+(cur&&cr.rotate?k:k-1)+pl.length)%pl.length];if(crpShooterOk(q)){cr.shooter=q.id;break}}
+  cr.rotate=false;
+  const s=pl.find(p=>p.id===cr.shooter);if(s)addLog(s.name+' is the shooter');
+}
+function crpStart(){
+  if(!G.cr)G.cr={point:null,shooter:null,hist:[],roll:null,pend:null,rotate:false,rid:0,ev:'',shown:null};
+  const cr=G.cr;
+  G.players.forEach(p=>{p.inHand=true;p.ready=false;p.net=0;p.cstack=[];p.cres=[];if(!p.cb)p.cb=[]});
+  crpPickShooter();cr.pend=null;cr.roll=null;
+  G.phase='cbet';G.deadline=Date.now()+CR_BET_MS();
+  addLog('— Roll #'+G.hand+' · '+(cr.point===null?'come-out roll':'point is '+cr.point)+' —');
+  broadcast();
+  const sh=G.players.find(p=>p.id===cr.shooter);
+  G.players.filter(p=>p.bot).forEach(b=>{setTimeout(()=>{
+    if(!G||G.phase!=='cbet'||b.leaving)return;
+    crpBotBets(b);b.ready=true;
+    if(b.id===cr.shooter)cr.pend={pw:560+rnd(400),aim:rnd(500)-250};
+    broadcast();crpMaybeRoll()},D(600+rnd(2600)))});
+  clearTimeout(G.turnT);G.turnT=setTimeout(crpRollNow,CR_BET_MS()+300);
+  if(sh&&!sh.bot&&!sh.connected)crpMaybeRoll();
+}
+function crpBotBets(b){
+  const cr=G.cr,co=cr.point===null;
+  const room=a=>b.chips>=a+40;
+  const line=b.cb.find(x=>x.k==='pass'||x.k==='dp');
+  if(co){
+    if(!line){const a=[10,20,20,50][rnd(4)];if(b.chips>=a)crpAdd(b,rnd(100)<84?'pass':'dp',a)}
+  }else{
+    if(line&&line.pt!=null&&rnd(100)<60){const mx=crpMaxOdds(line)-(line.o||0),a=Math.min(mx,[10,20,50][rnd(3)]);if(a>=10&&room(a))crpAddOdds(b,line.id,a-a%10)}
+    b.cb.filter(x=>(x.k==='come'||x.k==='dc')&&x.pt!=null&&!(x.o>0)&&rnd(100)<35).forEach(x=>{const a=Math.min(crpMaxOdds(x),20);if(a>=10&&room(a))crpAddOdds(b,x.id,a)});
+    if(rnd(100)<28){const a=crpBotUnits(b);if(room(a))crpAdd(b,line&&line.k==='dp'?'dc':'come',a)}
+  }
+  if(rnd(100)<28){const a=crpBotUnits(b);if(room(a))crpAdd(b,'field',a)}
+  if(!co||rnd(100)<20){if(rnd(100)<30){const n=[6,8,5,9,4,10][rnd(6)],a=crpBotUnits(b);if(room(a)&&!b.cb.some(x=>x.k==='p'+n))crpAdd(b,'p'+n,a)}}
+  if(rnd(100)<9){const n=[6,8,4,10][rnd(4)];if(room(10)&&!b.cb.some(x=>x.k==='h'+n))crpAdd(b,'h'+n,10)}
+  if(rnd(100)<8){const k=['any7','anyc','yo','aj','ace','box'][rnd(6)];if(room(10))crpAdd(b,k,10)}
+}
+/* returns '' if the bet went through, otherwise the reason it didn't */
+function crpAdd(p,k,a){
+  if(!G.cr||G.phase!=='cbet')return 'Bets are closed right now.';
+  k=String(k);a=Math.floor(Number(a));
+  if(!crpValidKey(k))return 'That isn’t a bet.';
+  if(!RCHIPS.includes(a))return 'Use one of the chip sizes.';
+  if(p.chips<a)return 'Not enough chips for that one.';
+  const point=G.cr.point;
+  if((k==='pass'||k==='dp')&&point!==null)return 'Pass and Don’t Pass can only be bet on a come-out roll.';
+  if((k==='come'||k==='dc')&&point===null)return 'Come and Don’t Come need a point first.';
+  let b=null;
+  if(k==='pass'||k==='dp'||k==='come'||k==='dc')b=p.cb.find(x=>x.k===k&&x.pt==null);
+  else b=p.cb.find(x=>x.k===k);
+  if(!b&&p.cb.length>=40)return 'That’s a lot of bets. Take some down first.';
+  if(!b){b={id:++G.cr.rid,k,a:0,pt:null,o:0};p.cb.push(b)}
+  b.a+=a;p.chips-=a;p.cstack.push({t:'b',id:b.id,a});p.ready=false;
+  return '';
+}
+function crpAddOdds(p,id,a){
+  if(!G.cr||G.phase!=='cbet')return 'Bets are closed right now.';
+  a=Math.floor(Number(a));const b=p.cb.find(x=>x.id===id);
+  if(!b||!['pass','dp','come','dc'].includes(b.k)||b.pt==null)return 'Odds go behind a bet that has a point.';
+  if(!RCHIPS.includes(a))return 'Use one of the chip sizes.';
+  if(p.chips<a)return 'Not enough chips for that one.';
+  const mx=crpMaxOdds(b);
+  if((b.o||0)+a>mx)return 'Odds are limited to '+mx+' on that bet ('+((b.k==='pass'||b.k==='come')?(CP_MAXO[b.pt]+'x'):'laying up to 6x')+').';
+  b.o=(b.o||0)+a;p.chips-=a;p.cstack.push({t:'o',id,a});p.ready=false;return '';
+}
+function crpUndo(p){
+  const s=p.cstack.pop();if(!s)return;
+  const b=p.cb.find(x=>x.id===s.id);if(!b)return;
+  if(s.t==='b'){b.a-=s.a;if(b.a<=0)p.cb=p.cb.filter(x=>x!==b)}else b.o=Math.max(0,(b.o||0)-s.a);
+  p.chips+=s.a;
+}
+function crpMsg(p,m){
+  const cr=G.cr;if(!cr)return;
+  if(m.a==='ready'){if(G.phase==='cbet'&&p.id!==cr.shooter){p.ready=true;broadcast();crpMaybeRoll()}return}
+  if(m.a==='throw'){
+    if(G.phase!=='cbet'||p.id!==cr.shooter)return;
+    if(cr.point===null&&!p.cb.some(b=>b.k==='pass'||b.k==='dp')){crpNote(p,'Bet on the Pass Line or Don’t Pass first — the shooter has to.');broadcast();return}
+    cr.pend={pw:Math.max(0,Math.min(1000,Math.round(+m.pw||0))),aim:Math.max(-1000,Math.min(1000,Math.round(+m.aim||0)))};
+    p.ready=true;broadcast();crpMaybeRoll();return;
+  }
+  if(G.phase!=='cbet')return;
+  let err='';
+  if(m.a==='add')err=crpAdd(p,m.k,m.amt);
+  else if(m.a==='odds')err=crpAddOdds(p,Math.floor(+m.id),m.amt);
+  else if(m.a==='undo')crpUndo(p);
+  else if(m.a==='clear'){while(p.cstack.length)crpUndo(p)}
+  else if(m.a==='down'){p.cb.filter(b=>/^[ph]\d+$/.test(b.k)).forEach(b=>{p.chips+=b.a});p.cb=p.cb.filter(b=>!/^[ph]\d+$/.test(b.k));p.cstack=p.cstack.filter(s=>p.cb.some(b=>b.id===s.id))}
+  else if(m.a==='rebet'){
+    (p.clast||[]).forEach(x=>{let left=x.a;for(const c of [500,100,50,20,10]){while(left>=c){if(crpAdd(p,x.k,c))return;left-=c}}});
+    err='';
+  }
+  if(err)crpNote(p,err);
+  if(m.a==='add'||m.a==='odds')p.ready=false;
+  broadcast();
+}
+function crpMaybeRoll(){
+  if(!G||G.phase!=='cbet'||!G.cr)return;
+  const cr=G.cr,sh=G.players.find(p=>p.id===cr.shooter);
+  const act=G.players.filter(p=>!p.leaving&&(p.bot||p.connected));
+  if(!act.length)return;
+  const shGone=!crpShooterOk(sh);
+  if(!cr.pend&&!shGone)return;
+  if(act.every(p=>p.ready||p.id===cr.shooter)&&G.players.filter(p=>p.bot).every(p=>p.ready||p.leaving)){clearTimeout(G.turnT);G.turnT=setTimeout(crpRollNow,D(450))}
+}
+function crpRollNow(){
+  if(!G||G.phase!=='cbet'||!G.cr)return;
+  const cr=G.cr;clearTimeout(G.turnT);
+  const sh=G.players.find(p=>p.id===cr.shooter);
+  if(sh&&cr.point===null&&!sh.cb.some(b=>b.k==='pass'||b.k==='dp')){ /* the shooter must back the dice on a come-out roll */
+    if(sh.chips>=10){crpAdd(sh,'pass',10);addLog(sh.name+' is put on the Pass Line for 10')}
+  }
+  const t=cr.pend||{pw:560+rnd(400),aim:rnd(400)-200};
+  const seed=(rnd(4294967295)^Date.now())|0,par=crpSeedPar(seed,Math.max(250,t.pw),t.aim),S=crpRun(par),res=crpResult(S);
+  cr.roll={seed:par.seed,pw:par.pw,aim:par.aim,res,fin:crpPose(S),dur:S.t,id:(cr.shownId=(cr.shownId||0)+1),t0:Date.now(),wall:S.wall>0};
+  G.players.forEach(p=>{
+    const mine=p.cstack.reduce((m,s)=>{if(s.t==='b'){const b=p.cb.find(x=>x.id===s.id);if(b)m[b.k]=(m[b.k]||0)+s.a}return m},{});
+    const arr=Object.keys(mine).map(k=>({k,a:mine[k]}));if(arr.length)p.clast=arr;
+    p.cstack=[];p.ready=true;
+  });
+  G.phase='croll';G.deadline=0;addLog((sh?sh.name:'Shooter')+' throws the dice…');broadcast();
+  G.turnT=setTimeout(crpSettle,D((S.t/CR_TSC+2.6)*1000));
+}
+function crpSettle(){
+  if(!G||G.phase!=='croll'||!G.cr)return;
+  const cr=G.cr,[d1,d2]=cr.roll.res,s=d1+d2,point=cr.point,ev=crpEvent(point,s);
+  G.result=[];
+  G.players.forEach(p=>{
+    if(!p.cb.length){p.cres=[];p.net=0;return}
+    const r=crpResolve(p.cb,point,d1,d2);
+    p.chips+=r.back+r.win;p.cb=r.keep;p.net=r.win-r.lost;p.cres=r.rows;
+    if(p.net!==0||r.rows.some(x=>x.res==='push'))G.result.push({id:p.id,name:p.name,amount:p.net,text:p.net>0?'wins '+p.net:p.net<0?'loses '+(-p.net):'push'});
+  });
+  cr.point=crpNextPoint(point,s);
+  cr.hist.unshift({s,d:[d1,d2],ev});if(cr.hist.length>12)cr.hist.pop();
+  cr.ev=ev;
+  const sh=G.players.find(p=>p.id===cr.shooter);
+  const txt=ev==='natural'?'Natural '+s+' — pass line wins':ev==='craps'?'Craps '+s+' — pass line loses':ev==='point'?'Point is '+s:ev==='made'?'Point made ('+s+')':ev==='sevenout'?'Seven out':'Rolled '+s;
+  addLog('Dice: '+d1+' + '+d2+' = '+s+' · '+txt);
+  G.result.forEach(r=>addLog(r.name+': '+(r.amount>=0?'+':'')+r.amount));
+  if(ev==='sevenout'){cr.rotate=true;addLog((sh?sh.name:'The shooter')+' sevens out — the dice move on')}
+  G.phase='showdown';broadcast();G.nextT=setTimeout(startHand,D(5200));
+}
+
 /* ---------- client: shared rendering helpers & animation toolkit ---------- */
 const AD=ms=>RM?0:FAST?ms*.3:ms;                       /* animation duration (0 when the player asked for reduced motion) */
 const EASE='cubic-bezier(.2,.75,.25,1)';
@@ -1260,11 +1757,12 @@ function floatEmo(id,e){
   $('#fx').appendChild(d);setTimeout(()=>d.remove(),2300);
 }
 function showTable(k){
-  const m={poker:'pkw',bj:'bjw',rou:'rouw'};
-  for(const kk in m){const el=$('#'+m[kk]);el.style.display=kk===k?(kk==='rou'?'flex':kk==='bj'?'flex':'block'):'none'}
+  const m={poker:'pkw',bj:'bjw',rou:'rouw',crp:'crw'};
+  for(const kk in m){const el=$('#'+m[kk]);el.style.display=kk===k?(kk==='rou'||kk==='crp'||kk==='bj'?'flex':'block'):'none'}
   rouActive=k==='rou';if(rouActive)rouKick();
+  crpActive=k==='crp';if(crpActive){cInit();cKick()}
 }
-let rouActive=false;
+let rouActive=false,crpActive=false;
 function setCtl(html,key){
   const c=$('#controls');
   if(c.dataset.k===key)return;
@@ -1277,17 +1775,17 @@ function render(){
   if(!V)return;
   if(V.game!==lastGame){resetTables();lastGame=V.game}
   const kind=GAMES[V.game].kind;showTable(kind);
-  const me0=V.players.find(p=>p.id===V.you);if(me0&&me0.chips!==bank)saveBank(me0.chips);
+  const me0=V.players.find(p=>p.id===V.you);if(me0&&me0.chips+(me0.tbl||0)!==bank)saveBank(me0.chips+(me0.tbl||0));
   $('#codeText').textContent=code+(V.peek?' 👁':'');
   $('#gname').textContent=GAMES[V.game].name+(V.pend?' → '+GAMES[V.pend].name:'');
-  if(kind==='poker')renderPoker();else if(kind==='bj')renderBJ();else renderRou();
+  if(kind==='poker')renderPoker();else if(kind==='bj')renderBJ();else if(kind==='crp')renderCrap();else renderRou();
   document.title=V.turn===V.you?'▶ Your turn — Table Code':'Table Code Poker';
   if(V.turn===V.you&&prevTurn!==V.you)SND.turn();
   if(V.phase==='showdown'&&prevPhase!=='showdown'){V.win.includes(V.you)?SND.win():SND.chip()}
   prevTurn=V.turn;prevPhase=V.phase;lastHandNo=V.hand;
 }
 function resetTables(){
-  seatMap={};$('#seats').innerHTML='';$('#board').innerHTML='';$('#bchips').innerHTML='';$('#dcards').innerHTML='';$('#bjseats').innerHTML='';
+  seatMap={};$('#seats').innerHTML='';$('#board').innerHTML='';$('#bchips').innerHTML='';document.querySelectorAll('#ctable .ct').forEach(e=>e.innerHTML='');CT.els={};$('#dcards').innerHTML='';$('#bjseats').innerHTML='';
   bjMap={};bchipMap={};P={hand:-1,phase:'',bets:{},pot:0};BJP={hand:-1,phase:'',bets:{},fl:{}};$('#controls').dataset.k='';
 }
 
@@ -1391,7 +1889,7 @@ function lobbyCtl(rebuyBtn){
   const need=GAMES[V.game].min,ok=V.players.length>=need,botBtn=V.canPick?' <button class="q" data-a="addbot">+ Add computer player</button>':'';
   const sel=V.canPick?`<select class="gs" id="lgame" aria-label="Game">${Object.keys(GAMES).map(g=>`<option value="${g}"${g===V.game?' selected':''}>${GAMES[g].name}</option>`).join('')}</select>`:'';
   const wheel=V.canPick&&V.game==='roulette'?`<button class="q" data-a="wheel">Wheel: ${V.us?'American (0 + 00)':'European (single 0)'}</button>`:'';
-  const label=V.game==='holdem'?'Deal cards':V.game==='blackjack'?'Open the table':'Start spinning';
+  const label=V.game==='holdem'?'Deal cards':V.game==='blackjack'?'Open the table':V.game==='craps'?'Open the craps table':'Start spinning';
   if(V.canPick)return`<div class="ctl"><div class="row">${sel}</div>${ok?`<button class="btn gold" data-a="start">${label} · ${V.players.length} player${V.players.length>1?'s':''}</button>`:`<div class="msg">${solo?'':'Share code <b>'+V.code+'</b> — or '}you need at least one more player.</div>`}<div class="row" style="justify-content:center">${botBtn} ${wheel} ${rebuyBtn}</div></div>`;
   return`<div class="ctl"><div class="msg">Waiting for the host to start <b>${GAMES[V.game].name}</b>…</div><div class="row" style="justify-content:center">${rebuyBtn}</div></div>`;
 }
@@ -1445,7 +1943,7 @@ document.addEventListener('keydown',e=>{
 setInterval(()=>{
   const el=document.querySelector('.turn .tbar i');
   if(el&&V)el.style.width=Math.max(0,(V.msLeft-(Date.now()-recvAt))/TURN_MS*100)+'%';
-  const bt=$('#betbar');if(bt&&V&&V.msLeft)bt.style.width=Math.max(0,Math.min(100,(V.msLeft-(Date.now()-recvAt))/(V.game==='roulette'?BET_MS()+5000:BET_MS())*100))+'%';
+  const bt=$('#betbar');if(bt&&V&&V.msLeft)bt.style.width=Math.max(0,Math.min(100,(V.msLeft-(Date.now()-recvAt))/(V.game==='roulette'?BET_MS()+5000:V.game==='craps'?CR_BET_MS():BET_MS())*100))+'%';
 },250);
 
 /* ---------- Blackjack table ---------- */
@@ -1865,11 +2363,416 @@ function rouDraw(){
   g.setTransform(dpr,0,0,dpr,0,0);g.drawImage(L.ov,0,0,RW_,RH_);
 }
 
+/* ---------- Craps (client): bet table, 3D dice (Three.js) replayed from the host's seed, throw gesture ---------- */
+let cSel=1,cPw=720,CT={els:{},prev:{},hand:-1,phase:'',lastRoll:0,pays:false};
+const C={spd:FAST?10:1,ok:null,loading:null,id:0,S:null,t0:0,fin:true,mode:'hand',mismatch:0,rolls:0,simRes:null,raf:0,last:0,doneAt:0,evi:0,drag:null,
+  cam:{px:0,py:17,pz:23,tx:0,ty:0,tz:-3},handT:1,from:null,shown:false,sceneReady:false,resSnap:0,lastShowId:0};
+const CCAM={over:{p:[0,17.5,23.5],t:[0,0,-3.2]}};
+const cAbbr=a=>a>=1000?(a/1000).toFixed(a%1000?1:0)+'k':String(a);
+const CELLS=[
+  ['p4','4','Place 9:5'],['p5','5','Place 7:5'],['p6','SIX','Place 7:6'],['p8','8','Place 7:6'],['p9','NINE','Place 7:5'],['p10','10','Place 9:5']];
+function cBuildTable(){
+  const t=$('#ctable');
+  const cell=(k,cls,label,sub,span)=>`<div class="cc ${cls}" data-k="${k}" style="grid-column:span ${span}"><span class="cl">${label}</span>${sub?`<span class="cs">${sub}</span>`:''}<div class="ct"></div></div>`;
+  let h='';
+  CELLS.forEach(([k,l,s])=>{h+=cell(k,'num',l,s,2)});
+  h+=cell('come','wide','COME','pays 1 to 1',8)+cell('dc','wide dk','DON’T COME','bar 12',4);
+  h+=cell('field','field','FIELD','2·3·4·9·10·11·12 — 2 pays double, 12 pays triple',12);
+  h+=cell('pass','wide line','PASS LINE','pays 1 to 1',8)+cell('dp','wide dk line','DON’T PASS','bar 12',4);
+  h+=cell('any7','prop','ANY SEVEN','4 to 1',3)+cell('anyc','prop','ANY CRAPS','7 to 1',3)+cell('yo','prop','YO · 11','15 to 1',2)+cell('ace','prop','ACES · 2','30 to 1',2)+cell('aj','prop','ACE-DEUCE · 3','15 to 1',2);
+  h+=cell('box','prop','BOXCARS · 12','30 to 1',4)+[['h4','4','7 to 1'],['h6','6','9 to 1'],['h8','8','9 to 1'],['h10','10','7 to 1']].map(([k,n,s])=>cell(k,'prop hard','HARD '+n,s,2)).join('');
+  t.innerHTML=h;
+}
+cBuildTable();
+const cCell=k=>document.querySelector('#ctable .cc[data-k="'+k+'"]');
+/* what chips sit where: {cell:{tokenKey:{cls,txt}}} */
+function cTokens(){
+  const M={},put=(cell,key,cls,txt)=>{const m=M[cell]||(M[cell]={});if(m[key]){m[key].n+=txt;}else m[key]={cls,n:txt,pre:''}};
+  const add=(cell,key,cls,n,pre)=>{const m=M[cell]||(M[cell]={});if(m[key])m[key].n+=n;else m[key]={cls,n,pre:pre||''}};
+  V.players.forEach(p=>{
+    const me=p.id===V.you,o=me?'':' o',pr=me?'m:':'o:';
+    p.cb.forEach(b=>{
+      if(b.pt!=null&&(b.k==='come'||b.k==='dc')){add('p'+b.pt,pr+b.k,'tk '+(b.k==='dc'?'dcm':'cm')+o,b.a,b.k==='dc'?'DC ':'C ');if(b.o)add('p'+b.pt,pr+b.k+'+',(b.k==='dc'?'tk od':'tk od')+o,b.o,'odds ')}
+      else{
+        add(b.k,pr+'f','tk'+o,b.a,/^p\d/.test(b.k)||/^h\d/.test(b.k)?'':'');
+        if(b.o)add(b.k,pr+'o','tk od'+o,b.o,'odds ');
+      }
+    });
+  });
+  return M;
+}
+function cRenderTokens(wins){
+  const M=cTokens(),seen=new Set();
+  Object.keys(M).forEach(cell=>{
+    const host=cCell(cell);if(!host)return;const ct=host.querySelector('.ct');
+    Object.keys(M[cell]).forEach(tk=>{
+      const id=cell+'|'+tk,d=M[cell][tk],txt=d.pre+cAbbr(d.n);seen.add(id);
+      let el=CT.els[id];
+      if(!el||!el.isConnected){
+        el=document.createElement('span');el.className=d.cls;ct.appendChild(el);CT.els[id]=el;
+        const b=document.querySelector('.chipb.sel');
+        if(tk[0]==='m'&&CT.pays!==true){/* my chip drops in from the chip rack */
+          anim(el,[{transform:'translateY(-26px) scale(1.5)',opacity:0},{transform:'none',opacity:1}],{duration:AD(280),easing:'ease-out'})}
+        else anim(el,[{transform:'scale(1.8)',opacity:0},{transform:'none',opacity:1}],{duration:AD(300),easing:'ease-out'});
+        el.dataset.n='';
+      }
+      el.className=d.cls;
+      if(el.textContent!==txt){el.textContent=txt;if(el.dataset.n!=='')popEl(el);el.dataset.n=d.n}
+    });
+  });
+  Object.keys(CT.els).forEach(id=>{if(!seen.has(id)){const el=CT.els[id];delete CT.els[id];cGone(id,el,wins)}});
+}
+/* a chip left the table: it was paid out (flies to the player) or lost (flies to the house) */
+function cGone(id,el,wins){
+  if(!el||!el.isConnected)return;
+  const mine=id.split('|')[1][0]==='m',w=wins&&wins.has(id.split('|')[0]+'|'+id.split('|')[1]);
+  const top=$('#c3w');
+  if(mine&&!RM){
+    el.classList.add(w?'won':'lost');
+    if(w)flyChips(top,el,3,{dur:700,delay:300});else flyChips(el,top,2,{dur:650,delay:300,fade:true});
+  }
+  setTimeout(()=>el.remove(),mine&&!RM?1300:200);
+}
+/* which of my chips were paid or lost on the roll that just settled (keyed like the tokens) */
+function cWinSet(me){
+  const s=new Set();if(!me)return s;
+  (me.cres||[]).forEach(r=>{
+    const cell=(r.k==='come'||r.k==='dc')&&r.pt!=null?'p'+r.pt:r.k;
+    const key=(r.k==='come'||r.k==='dc')&&r.pt!=null?'m:'+r.k:'m:f';
+    if(r.res==='win')s.add(cell+'|'+key),s.add(cell+'|'+key+'+'),s.add(cell+'|m:o');
+  });
+  return s;
+}
+function renderCrap(){
+  const ph=V.phase,cr=V.cr,me=V.players.find(p=>p.id===V.you);
+  if(V.hand!==CT.hand){CT.pays=false;$('#cstat').innerHTML='';document.querySelectorAll('#ctable .cc.hit').forEach(e=>e.classList.remove('hit'))}
+  /* players */
+  $('#cpl').innerHTML=V.players.map(p=>{
+    const sh=cr.shooter===p.id;
+    return`<div class="rpp${p.id===V.you?' me':''}${sh?' shooter':''}" data-pid="${p.id}">${sh?'<span class="dicon" title="Shooter">🎲</span>':''}${p.bot?'<span class="botb">BOT</span>':''}${esc(p.name)} <b>${p.chips}</b>${p.tbl?' · on table '+p.tbl:''}${ph==='cbet'&&p.ready&&!sh?' <span class="ok">✓</span>':''}${ph==='cbet'&&sh&&cr.pend?' <span class="ok">✓</span>':''}${ph==='showdown'&&p.net?` <span class="pl ${p.net>0?'w':'l'}">${p.net>0?'+':''}${p.net}</span>`:''}${!p.connected&&!p.bot?'<span class="off">OFFLINE</span>':''}</div>`}).join('');
+  /* puck + history */
+  const pk=$('#cpuck');pk.className=cr.point?'on':'off';pk.innerHTML=cr.point?`<b>ON</b><span>${cr.point}</span>`:'<b>OFF</b><span>come-out</span>';
+  document.querySelectorAll('#ctable .cc.num').forEach(e=>e.classList.toggle('pt',cr.point&&e.dataset.k==='p'+cr.point));
+  $('#chist').innerHTML=(cr.hist||[]).slice(0,9).map(h=>`<i class="${h.s===7?'s7':h.ev==='craps'?'cp':h.ev==='made'||h.ev==='natural'?'ok':''}" title="${h.d[0]}+${h.d[1]}">${h.s}</i>`).join('');
+  const sh=V.players.find(p=>p.id===cr.shooter);
+  $('#cshoot').textContent=sh?(sh.id===V.you?'You are the shooter':sh.name+' is shooting'):'';
+  /* chips on the table */
+  const settledNow=ph==='showdown'&&CT.phase!=='showdown';
+  const wins=settledNow?cWinSet(me):null;if(settledNow)CT.pays=true;
+  cRenderTokens(wins);
+  if(settledNow&&cr.roll){
+    const s=cr.roll.res[0]+cr.roll.res[1];
+    const hl=document.querySelector('#ctable .cc[data-k="p'+s+'"]');
+    if(hl&&CP_POINTS.includes(s))hl.classList.add('hit');
+  }
+  if(ph==='showdown'&&cr.roll)cStat();
+  /* toast from the host */
+  if(V.note&&V.note.n!==CT.noteN){CT.noteN=V.note.n;if(V.note.m)toast(V.note.m,2600)}
+  if(C.ok!==false)$('#chint').textContent=ph==='cbet'&&cr.shooter===V.you?'Drag up on the table to throw — longer drag, harder throw':'';
+  if(ph==='croll'||ph==='showdown')cSync();
+  else if(CT.phase==='croll'||CT.phase==='showdown'){C.mode='hand';C.handT=0;C.from=null}
+  CT.phase=ph;CT.hand=V.hand;
+  renderControlsCrap(me);
+}
+function cStat(){
+  const cr=V.cr,r=cr.roll,s=r.res[0]+r.res[1];
+  const t={natural:'Natural — pass line wins',craps:'Craps — pass line loses',point:'Point is '+s,made:'Point made — pass line wins',sevenout:'Seven out — don’t pass wins'}[cr.ev]||(cr.point?'Point is '+cr.point:'');
+  const me=V.players.find(p=>p.id===V.you),n=me?me.net:0;
+  const html=`<span><b>${r.res[0]} + ${r.res[1]} = ${s}</b> ${t?'· '+t:''}${n?` · <em class="${n>0?'w':'l'}">${n>0?'+':''}${n}</em>`:''}</span>`;
+  if($('#cstat').dataset.k!==String(r.id)){$('#cstat').dataset.k=r.id;$('#cstat').innerHTML=html}
+}
+function cLineBet(me){return me.cb.find(b=>b.k==='pass'||b.k==='dp')}
+function renderControlsCrap(me){
+  const ph=V.phase,cr=V.cr;
+  if(ph==='lobby'){setCtl(lobbyCtl(''),'lobby'+V.players.length+V.canPick+V.game+(V.pend||''));return}
+  if(!me)return;
+  const sh=cr.shooter===V.you,co=!cr.point;
+  if(ph==='cbet'){
+    const chips=RCHIPS.map((v,i)=>`<button class="chipb cv${i+1}${i===cSel?' sel':''}" data-c="chip:${i}" aria-label="Chip ${v}">${v}</button>`).join('');
+    const odds=me.cb.filter(b=>b.pt!=null&&['pass','dp','come','dc'].includes(b.k)).map(b=>{
+      const mx=b.k==='pass'||b.k==='come'?b.a*CP_MAXO[b.pt]:b.a*6;
+      return`<button class="q" data-c="odds:${b.id}"${(b.o||0)+RCHIPS[cSel]>mx||me.chips<RCHIPS[cSel]?' disabled':''}>${b.k==='pass'?'Pass':b.k==='dp'?'Don’t pass':b.k==='come'?'Come':'Don’t come'} ${b.pt} odds +${RCHIPS[cSel]} <small>(${b.o||0}/${mx})</small></button>`}).join('');
+    const line=cLineBet(me);
+    let msg=`Tap the table to bet · bankroll <b style="color:var(--gold)">${me.chips}</b>`;
+    if(sh)msg=co&&!line?'You’re the shooter: bet on the <b>Pass Line</b> or <b>Don’t Pass</b>, then throw.':'You’re the shooter — <b>drag up on the dice table</b> to throw, or use the button.';
+    const act=sh?`<div class="row" style="justify-content:center;align-items:center"><label class="pw">Strength <input type="range" id="cpw" min="250" max="1000" value="${cPw}" aria-label="Throw strength"></label><button class="btn gold" data-c="throw"${me.ready?' disabled':''}>${me.ready?'Waiting…':'Throw dice 🎲'}</button></div>`
+      :`<div class="row" style="justify-content:center"><button class="btn gold" data-c="ready"${me.ready?' disabled':''}>${me.ready?'Waiting for the shooter…':'Ready'}</button></div>`;
+    const sig=me.cb.map(b=>b.id+':'+b.a+':'+b.o+':'+b.pt).join(',');
+    setCtl(`<div class="ctl"><div class="tbar" style="position:relative;height:3px;border-radius:2px;background:#fff2"><i id="betbar" style="display:block;height:100%;background:var(--gold);width:100%"></i></div>
+      <div class="msg">${msg}</div>
+      <div class="row" style="justify-content:center">${chips}</div>
+      <div class="row" style="justify-content:center"><button class="q" data-c="undo">Undo</button><button class="q" data-c="clear">Clear</button><button class="q" data-c="rebet">Repeat last</button><button class="q" data-c="down">Take down place/hard</button>${odds}</div>
+      ${act}</div>`,'cb'+V.hand+cSel+me.ready+me.chips+sh+cr.point+cr.pend+sig+(line?1:0));
+    return;
+  }
+  const sj=V.players.find(p=>p.id===cr.shooter);
+  const m=ph==='croll'?'The dice are in the air…':(me.net>0?'You won '+me.net+'!':me.net<0?'You lost '+(-me.net)+'.':'Next roll in a moment…');
+  setCtl(`<div class="ctl"><div class="msg">${m}</div></div>`,'cw'+ph+V.hand+me.net);
+}
+$('#controls').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b||!V||V.game!=='craps')return;
+  const [k,v]=b.dataset.c.split(':');
+  if(k==='chip'){cSel=+v;$('#controls').dataset.k='';renderControlsCrap(V.players.find(p=>p.id===V.you))}
+  else if(k==='throw')cThrow(cPw,0);
+  else if(k==='odds'){const me=V.players.find(p=>p.id===V.you);SND.chip();sendG('crp',{a:'odds',id:+v,amt:RCHIPS[cSel]})}
+  else sendG('crp',{a:k});
+});
+$('#controls').addEventListener('input',e=>{if(e.target.id==='cpw')cPw=+e.target.value});
+function cPlace(k){
+  if(!V||V.game!=='craps'||V.phase!=='cbet')return;
+  const me=V.players.find(p=>p.id===V.you);if(!me)return;
+  const amt=RCHIPS[cSel];
+  if(me.chips<amt){toast('Not enough chips for that one.',1500);return}
+  const cb=document.querySelector('.chipb.sel'),host=cCell(k);
+  if(host&&cb)flyChips(cb,host,1,{dur:340});
+  SND.chip();sendG('crp',{a:'add',k,amt});
+}
+$('#ctable').addEventListener('click',e=>{const x=e.target.closest('.cc');if(x)cPlace(x.dataset.k)});
+function cThrow(pw,aim){
+  const me=V&&V.players.find(p=>p.id===V.you);
+  if(!V||V.game!=='craps'||V.phase!=='cbet'||V.cr.shooter!==V.you||!me||me.ready)return;
+  if(!V.cr.point&&!cLineBet(me)){toast('Bet on the Pass Line or Don’t Pass first — the shooter has to.',2600);return}
+  sendG('crp',{a:'throw',pw:Math.round(pw),aim:Math.round(aim)});
+}
+
+/* ---------- 3D scene ---------- */
+function loadThree(){
+  if(window.THREE)return Promise.resolve(true);
+  if(C.loading)return C.loading;
+  C.loading=new Promise(res=>{
+    const urls=['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','https://unpkg.com/three@0.160.0/build/three.min.js'];let i=0,done=false;
+    const fin=v=>{if(!done){done=true;res(v)}};
+    const next=()=>{if(i>=urls.length){fin(false);return}const s=document.createElement('script');s.src=urls[i++];s.onload=()=>fin(!!window.THREE);s.onerror=()=>{s.remove();next()};document.head.appendChild(s)};
+    next();setTimeout(()=>fin(!!window.THREE),15000);
+  });
+  return C.loading;
+}
+const CPIPS={1:[[.5,.5]],2:[[.27,.27],[.73,.73]],3:[[.27,.27],[.5,.5],[.73,.73]],4:[[.27,.27],[.73,.27],[.27,.73],[.73,.73]],
+  5:[[.27,.27],[.73,.27],[.5,.5],[.27,.73],[.73,.73]],6:[[.27,.25],[.73,.25],[.27,.5],[.73,.5],[.27,.75],[.73,.75]]};
+function cPipTex(n){
+  const T=THREE,s=256,cv=document.createElement('canvas');cv.width=cv.height=s;const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(s*.45,s*.4,s*.1,s/2,s/2,s*.75);gr.addColorStop(0,'#e0392b');gr.addColorStop(.7,'#b3201a');gr.addColorStop(1,'#7e1410');
+  g.fillStyle=gr;g.fillRect(0,0,s,s);
+  g.globalAlpha=.07;for(let i=0;i<500;i++){g.fillStyle=Math.random()<.5?'#fff':'#000';g.fillRect(Math.random()*s,Math.random()*s,2,2)}g.globalAlpha=1;
+  CPIPS[n].forEach(([x,y])=>{
+    const px=x*s,py=y*s,r=s*.085;
+    g.beginPath();g.arc(px,py,r*1.18,0,6.2832);g.fillStyle='rgba(60,0,0,.5)';g.fill();
+    const pg=g.createRadialGradient(px-r*.3,py-r*.3,r*.1,px,py,r);pg.addColorStop(0,'#fff');pg.addColorStop(1,'#e8e2d4');
+    g.beginPath();g.arc(px,py,r,0,6.2832);g.fillStyle=pg;g.fill();
+  });
+  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function cDieGeo(){
+  const T=THREE,g=new T.BoxGeometry(1,1,1,10,10,10),pos=g.attributes.position,nor=g.attributes.normal,hi=CR.hi,r=CR.r;
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),cx=Math.max(-hi,Math.min(hi,x)),cy=Math.max(-hi,Math.min(hi,y)),cz=Math.max(-hi,Math.min(hi,z));
+    let dx=x-cx,dy=y-cy,dz=z-cz;const l=Math.sqrt(dx*dx+dy*dy+dz*dz);
+    if(l>1e-6){dx/=l;dy/=l;dz/=l;pos.setXYZ(i,cx+dx*r,cy+dy*r,cz+dz*r);nor.setXYZ(i,dx,dy,dz)}
+  }
+  pos.needsUpdate=true;nor.needsUpdate=true;return g;
+}
+function cFeltTex(){
+  const T=THREE,w=512,cv=document.createElement('canvas');cv.width=w;cv.height=1024;const g=cv.getContext('2d');
+  g.fillStyle='#0f6b3d';g.fillRect(0,0,w,1024);
+  const id=g.getImageData(0,0,w,1024),d=id.data;
+  for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*26;d[i]+=n*.6;d[i+1]+=n;d[i+2]+=n*.6}
+  g.putImageData(id,0,0);
+  const gr=g.createRadialGradient(w/2,512,60,w/2,512,620);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(1,'rgba(0,0,0,.32)');g.fillStyle=gr;g.fillRect(0,0,w,1024);
+  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;
+}
+function c3Build(){
+  const T=THREE,cv=$('#c3');
+  let r;
+  try{r=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){return false}
+  if(!r||!r.getContext())return false;
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+  r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
+  const sc=new T.Scene();sc.background=new T.Color(0x0a0f0c);sc.fog=new T.Fog(0x0a0f0c,42,95);
+  const cam=new T.PerspectiveCamera(40,1.5,.5,140);
+  sc.add(new T.HemisphereLight(0xfff3dd,0x2a3f2a,1.0));
+  const dl=new T.DirectionalLight(0xfff0d8,1.55);dl.position.set(-8,26,10);dl.target.position.set(0,0,-2);sc.add(dl,dl.target);
+  dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);const sh=dl.shadow.camera;sh.left=-11;sh.right=11;sh.top=20;sh.bottom=-20;sh.near=5;sh.far=70;dl.shadow.bias=-.0004;dl.shadow.radius=3.5;
+  const pl=new T.PointLight(0xffd9a0,.55,60,1.6);pl.position.set(0,12,4);sc.add(pl);
+  const XW=CR.XW,ZF=CR.ZF,ZW=CR.ZW;
+  /* felt */
+  const ft=cFeltTex();
+  const felt=new T.Mesh(new T.PlaneGeometry(XW*2,ZF+ZW),new T.MeshStandardMaterial({map:ft,roughness:.95,metalness:0}));
+  felt.rotation.x=-Math.PI/2;felt.position.set(0,0,(ZF-ZW)/2);felt.receiveShadow=true;sc.add(felt);
+  const base=new T.Mesh(new T.BoxGeometry(XW*2+6,2,ZF+ZW+6),new T.MeshStandardMaterial({color:0x3a2416,roughness:.6}));base.position.set(0,-1.02,(ZF-ZW)/2);base.receiveShadow=true;sc.add(base);
+  /* padded rails */
+  const railM=new T.MeshStandardMaterial({color:0x6a2a20,roughness:.65}),topM=new T.MeshStandardMaterial({color:0x6b4426,roughness:.45,metalness:.1});
+  const rail=(x,z,w,d,h)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),railM);m.position.set(x,h/2,z);m.castShadow=true;m.receiveShadow=true;sc.add(m);
+    const t=new T.Mesh(new T.BoxGeometry(w+.1,.35,d+.1),topM);t.position.set(x,h+.17,z);t.receiveShadow=true;sc.add(t)};
+  rail(-XW-1.1,(ZF-ZW)/2,2.2,ZF+ZW+2.2,2.6);rail(XW+1.1,(ZF-ZW)/2,2.2,ZF+ZW+2.2,2.6);rail(0,ZF+1.1,XW*2,2.2,2);
+  /* back wall with rubber pyramids (same size and spacing as in the physics) */
+  const wallH=9,wm=new T.Mesh(new T.BoxGeometry(XW*2+4.4,wallH+.35,1.6),new T.MeshStandardMaterial({color:0x222222,roughness:.8}));
+  wm.position.set(0,wallH/2,-ZW-.8);wm.receiveShadow=true;wm.castShadow=true;sc.add(wm);
+  const topw=new T.Mesh(new T.BoxGeometry(XW*2+4.6,.35,1.8),topM);topw.position.set(0,wallH+.17,-ZW-.8);sc.add(topw);
+  const ps=CR.ps,ph=CR.ph,nx=Math.round(XW*2/ps),ny=Math.floor(wallH/ps);
+  const pg=new T.ConeGeometry(ps*.7071,ph,4,1);pg.rotateY(Math.PI/4);pg.rotateX(Math.PI/2);
+  const pm=new T.MeshStandardMaterial({color:0x4a4a4a,roughness:.5,metalness:.05});
+  const inst=new T.InstancedMesh(pg,pm,(nx+2)*ny);let ii=0;const dm=new T.Object3D();
+  for(let y=0;y<ny;y++)for(let x=-1;x<=nx;x++){
+    dm.position.set(-XW+(x+.5)*ps-(XW*2-nx*ps)/2+0,ps*(y+.5),-ZW+ph/2);dm.updateMatrix();inst.setMatrixAt(ii++,dm.matrix)}
+  inst.count=ii;inst.castShadow=true;inst.receiveShadow=true;sc.add(inst);
+  /* the pyramids in the physics are laid out from x=0 using floor(x/ps); match that exactly */
+  ii=0;for(let y=0;y<ny;y++)for(let x=-Math.ceil(XW/ps)-1;x<=Math.ceil(XW/ps);x++){
+    dm.position.set(x*ps+ps/2,ps*(y+.5),-ZW+ph/2);dm.updateMatrix();if(Math.abs(x*ps+ps/2)<XW+ps)inst.setMatrixAt(ii++,dm.matrix)}
+  inst.count=ii;inst.instanceMatrix.needsUpdate=true;
+  /* dice */
+  const geo=cDieGeo(),vals=[[3,4],[1,6],[2,5]];
+  const tex={};for(let n=1;n<=6;n++)tex[n]=cPipTex(n);
+  const mats=[];vals.forEach(([a,b])=>{[a,b].forEach(n=>mats.push(new T.MeshStandardMaterial({map:tex[n],roughness:.28,metalness:.05})))});
+  const dice=[0,1].map(()=>{const m=new T.Mesh(geo,mats);m.castShadow=true;m.receiveShadow=true;sc.add(m);return m});
+  C.T={r,sc,cam,dice,dl};C.sceneReady=true;cResize(true);cHandPose(true);cApplyCam(1);
+  return true;
+}
+function cResize(force){
+  if(!C.T)return;const cv=$('#c3'),w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  if(force||C.rw!==w||C.rh!==h){C.rw=w;C.rh=h;C.T.r.setSize(w,h,false);C.T.cam.aspect=w/h;C.T.cam.fov=w/h<1.2?52:40;C.T.cam.updateProjectionMatrix()}
+}
+const cHand=[[-.85,.5,9.6],[.9,.5,10.4]];
+function cHandPose(snap){
+  if(!C.T)return;
+  C.T.dice.forEach((m,i)=>{
+    if(snap){m.position.set(cHand[i][0],cHand[i][1],cHand[i][2]);m.quaternion.set(0,0,0,1);if(i){m.quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),.5)}}
+  });
+}
+function cSetPoseFromFin(fin){
+  if(!C.T)return;
+  fin.forEach((f,i)=>{const m=C.T.dice[i];m.position.set(f[0],f[1],f[2]);m.quaternion.set(f[4],f[5],f[6],f[3])});
+}
+function cSetPoseFromSim(){
+  if(!C.T||!C.S)return;
+  C.S.d.forEach((b,i)=>{const m=C.T.dice[i];m.position.set(b.p[0],b.p[1],b.p[2]);m.quaternion.set(b.q[1],b.q[2],b.q[3],b.q[0])});
+}
+/* camera: overview while betting, follows the dice while they fly, then closes in on where they settle */
+function cCamTarget(){
+  const c=C.cam;
+  if(C.mode==='over'||C.mode==='hand'||RM){return{p:[0,17.5,23.5],t:[0,0,-3.2]}}
+  const T=C.T;let x=0,y=.5,z=0;
+  T.dice.forEach(m=>{x+=m.position.x/2;y+=m.position.y/2;z+=m.position.z/2});
+  if(C.mode==='follow')return{p:[x*.55,7.5+Math.min(4,y*.5),z+11.5],t:[x,.6,z-2.2]};
+  return{p:[x+.6,4.6,z+5.2],t:[x,.35,z]};
+}
+function cApplyCam(k){
+  const c=C.cam,tg=cCamTarget();
+  c.px+=(tg.p[0]-c.px)*k;c.py+=(tg.p[1]-c.py)*k;c.pz+=(tg.p[2]-c.pz)*k;c.tx+=(tg.t[0]-c.tx)*k;c.ty+=(tg.t[1]-c.ty)*k;c.tz+=(tg.t[2]-c.tz)*k;
+  C.T.cam.position.set(c.px,c.py,c.pz);C.T.cam.lookAt(c.tx,c.ty,c.tz);
+}
+/* ---------- replay of the host's roll ---------- */
+function cSync(){
+  const r=V.cr.roll;if(!r)return;
+  if(r.id===C.id)return;
+  C.id=r.id;C.evi=0;C.rolls++;C.shown=false;
+  if(V.phase==='showdown'&&r.el>9000*CR_TSC+4000){ /* joined late: just show where the dice ended up */
+    C.S=null;C.fin=true;C.mode='close';C.simRes=r.res.slice();cSetPoseFromFin(r.fin);cFallback(r.res);return;
+  }
+  C.S=crpInit(r);C.fin=false;C.t0=performance.now()-r.el;C.mode='follow';C.doneAt=0;C.roll=r;
+  if(RM){let k=0;while(!C.S.done&&k++<5000)crpStep(C.S);cFinish()}
+  cKick();
+}
+function cFinish(){
+  const r=C.roll||V.cr.roll,S=C.S;if(!S)return;
+  C.fin=true;C.doneAt=performance.now();C.simRes=crpResult(S);
+  if(r&&(C.simRes[0]!==r.res[0]||C.simRes[1]!==r.res[1])){C.mismatch++;cSetPoseFromFin(r.fin);C.simRes=r.res.slice()}
+  else cSetPoseFromSim();
+  cFallback(C.simRes);
+  if(!RM)C.mode='follow';
+}
+function cKick(){if(!C.raf){C.last=performance.now();C.raf=requestAnimationFrame(cLoop)}}
+function cLoop(ts){
+  C.raf=0;
+  if(!crpActive)return;
+  const dt=Math.min(.1,(ts-C.last)/1000);C.last=ts;
+  cTick(dt,ts);
+  C.raf=requestAnimationFrame(cLoop);
+}
+function cTick(dt,ts){
+  if(C.ok===null)return;
+  if(C.S&&!C.fin){
+    const want=Math.floor((performance.now()-C.t0)/1000*CR_TSC*C.spd/CR.dt);let k=0;
+    while(C.S.n<want&&!C.S.done&&k++<90)crpStep(C.S);
+    /* clatter sound for each impact the replay has reached */
+    while(C.evi<C.S.ev.length&&C.S.ev[C.evi][0]<=C.S.n){const e=C.S.ev[C.evi++];if(!RM)SND.dice&&SND.dice(e[1],e[2])}
+    if(C.S.done)cFinish();else cSetPoseFromSim();
+  }
+  if(C.S&&C.fin&&C.mode==='follow'&&performance.now()-C.doneAt>(RM?0:380/C.spd))C.mode='close';
+  /* dice go back to the shooter's hand for the next roll */
+  if(C.mode==='hand'&&C.T){
+    if(C.handT<1){
+      C.handT=Math.min(1,C.handT+dt/.7);
+      const k=C.handT*C.handT*(3-2*C.handT);
+      if(!C.from)C.from=C.T.dice.map(m=>({p:m.position.clone(),q:m.quaternion.clone()}));
+      const T=THREE;
+      C.T.dice.forEach((m,i)=>{
+        const f=C.from[i];m.position.set(f.p.x+(cHand[i][0]-f.p.x)*k,f.p.y+(cHand[i][1]+Math.sin(k*3.1416)*2.4-f.p.y)*k+0,f.p.z+(cHand[i][2]-f.p.z)*k);
+        const tq=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),i?.5:0);m.quaternion.slerpQuaternions(f.q,tq,k);
+      });
+    }
+  }
+  if(C.T){
+    cResize();
+    cApplyCam(RM?1:1-Math.exp(-dt*(C.mode==='close'?3.4:C.mode==='follow'?4.5:2.6)));
+    C.T.r.render(C.T.sc,C.T.cam);
+  }
+}
+/* if 3D can't start (no WebGL / the library didn't load) show the dice as flat pictures */
+function cFallback(res){
+  if(C.ok)return;
+  const f=$('#cfb');f.style.display='flex';
+  f.innerHTML=res.map(n=>`<div class="dflat">${(CPIPS[n]||[]).map(([x,y])=>`<i style="left:${x*100}%;top:${y*100}%"></i>`).join('')}</div>`).join('');
+  if(!RM)anim(f,[{transform:'scale(.6) rotate(-25deg)',opacity:.2},{transform:'none',opacity:1}],{duration:AD(500),easing:EASE});
+}
+function cInit(){
+  if(C.ok!==null||C.initing)return;
+  C.initing=true;
+  const t=$('#c3w');t.classList.add('loading');
+  loadThree().then(ok=>{
+    let good=false;if(ok){try{good=c3Build()}catch(e){console.warn('3D start failed',e);good=false}}
+    C.ok=good;C.initing=false;t.classList.remove('loading');
+    if(!good){$('#c3').style.display='none';$('#chint').textContent='3D dice are unavailable here — showing the result as flat dice.';$('#cfb').style.display='flex';cFallback([1,1].map(()=>1+0));if(V&&V.cr&&V.cr.roll)cFallback(V.cr.roll.res)}
+    else if(V&&V.cr&&V.cr.roll){const r=V.cr.roll;C.id=0;cSync()}
+    cKick();
+  });
+}
+/* ---------- throw gesture: drag up on the table ---------- */
+(function(){
+  const cv=$('#c3w'),meter=$('#cmeter i'),arrow=$('#carrow line');
+  const can=()=>V&&V.game==='craps'&&V.phase==='cbet'&&V.cr&&V.cr.shooter===V.you&&!(V.players.find(p=>p.id===V.you)||{}).ready;
+  const calc=(d,e)=>{
+    const r=cv.getBoundingClientRect(),dx=e.clientX-d.x,dy=d.y-e.clientY,len=Math.hypot(dx,dy),ms=Math.max(30,performance.now()-d.t);
+    const ls=Math.max(0,Math.min(1,(len-24)/(r.height*.55))),vs=Math.max(0,Math.min(1,(len/ms)/1.6));
+    return{pw:Math.max(250,Math.round((ls*.65+vs*.35)*1000)),aim:Math.round(Math.max(-1,Math.min(1,(dx/Math.max(50,dy))/.55))*1000),len,dy,ls}};
+  cv.addEventListener('pointerdown',e=>{
+    if(!can())return;
+    const me=V.players.find(p=>p.id===V.you);
+    if(!V.cr.point&&!cLineBet(me)){toast('Bet on the Pass Line or Don’t Pass first — the shooter has to.',2600);return}
+    const r=cv.getBoundingClientRect();C.drag={x:e.clientX,y:e.clientY,t:performance.now(),ox:r.left,oy:r.top};
+    try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    cv.classList.add('drag');arrow.setAttribute('x1',e.clientX-r.left);arrow.setAttribute('y1',e.clientY-r.top);arrow.setAttribute('x2',e.clientX-r.left);arrow.setAttribute('y2',e.clientY-r.top);
+  });
+  cv.addEventListener('pointermove',e=>{
+    const d=C.drag;if(!d)return;const c=calc(d,e),r=cv.getBoundingClientRect();
+    arrow.setAttribute('x2',e.clientX-r.left);arrow.setAttribute('y2',e.clientY-r.top);meter.style.width=(c.pw/10)+'%';
+  });
+  const end=e=>{
+    const d=C.drag;if(!d)return;C.drag=null;cv.classList.remove('drag');meter.style.width='0';
+    const c=calc(d,e);
+    if(c.dy>26&&c.len>34)cThrow(c.pw,c.aim);
+  };
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',()=>{C.drag=null;cv.classList.remove('drag');meter.style.width='0'});
+})();
+window.__crp=C;
+
 /* ---------- rules, menus, home screen ---------- */
 const RULES={
 holdem:`<b>Texas Hold’em</b><br>Everyone gets 2 private cards. Five shared cards are dealt face up (3, then 1, then 1) with a round of betting after each deal. Make the best 5-card hand from any of the 7 cards. Betting is no-limit: you can bet any amount up to all your chips. The blinds (10 and 20) are the forced bets that start each hand. Fold to give up, call to match, raise to bet more. Hit <b>F</b> fold, <b>C</b> call or check, <b>R</b> raise.<br><br><b>Hand rankings, best to worst</b><br>1. Straight flush · 2. Four of a kind · 3. Full house · 4. Flush · 5. Straight · 6. Three of a kind · 7. Two pair · 8. Pair · 9. High card<br>Side pots are made when someone is all-in. If two hands tie, the pot is split.`,
 blackjack:`<b>Blackjack</b><br>Beat the dealer without going over 21. Number cards count as their number, face cards count 10, an Ace counts 11 or 1. 6 decks, reshuffled when the shoe gets low. Place a bet with the chips, then press Deal.<br><br><b>Your moves</b><br>• <b>Hit</b> take a card (H) • <b>Stand</b> stop (S) • <b>Double</b> double your bet, get exactly one more card (D) • <b>Split</b> two cards of the same value become two hands, each with its own bet (P). You can split up to 4 hands. Split Aces get one card each and can’t be split again.<br><br><b>Dealer</b> must hit until 17 and <b>stands on all 17s</b> (including soft 17). One dealer card stays face down until everyone has played.<br><b>Payouts</b> win 1 to 1 · Blackjack (Ace + 10-value on your first 2 cards) pays <b>3 to 2</b> · a tie is a push (you get your bet back).<br><b>Insurance</b> when the dealer shows an Ace you can pay half your bet; it pays 2 to 1 if the dealer has blackjack.<br>Everyone plays their own hand against the dealer, not each other.`,
-roulette:`<b>Roulette</b><br>Pick a chip, then tap the table to place bets. When everyone presses Spin (or time runs out) the ball is launched against the wheel and bounces around until it settles in a pocket. The spin is real physics, so nobody (not even the computer) knows where it will land. The table has a single 0 (European) by default. The host can switch to American (0 and 00).<br><br><b>Bets and payouts</b> (you also keep your chip)<br>• Straight up (one number) <b>35 to 1</b> • Split (2 numbers, tap the line between) <b>17 to 1</b> • Street (3, tap the bottom edge) <b>11 to 1</b> • Corner (4) <b>8 to 1</b> • Six line (6) <b>5 to 1</b><br>• Dozens and columns <b>2 to 1</b> • Red/Black, Odd/Even, 1–18/19–36 <b>1 to 1</b><br>If the ball lands on 0 (or 00) the outside bets lose. Undo takes back your last chip; Clear takes them all back.`};
+roulette:`<b>Roulette</b><br>Pick a chip, then tap the table to place bets. When everyone presses Spin (or time runs out) the ball is launched against the wheel and bounces around until it settles in a pocket. The spin is real physics, so nobody (not even the computer) knows where it will land. The table has a single 0 (European) by default. The host can switch to American (0 and 00).<br><br><b>Bets and payouts</b> (you also keep your chip)<br>• Straight up (one number) <b>35 to 1</b> • Split (2 numbers, tap the line between) <b>17 to 1</b> • Street (3, tap the bottom edge) <b>11 to 1</b> • Corner (4) <b>8 to 1</b> • Six line (6) <b>5 to 1</b><br>• Dozens and columns <b>2 to 1</b> • Red/Black, Odd/Even, 1–18/19–36 <b>1 to 1</b><br>If the ball lands on 0 (or 00) the outside bets lose. Undo takes back your last chip; Clear takes them all back.`,
+craps:`<b>Craps</b><br>One person at a time is the <b>shooter</b> and throws two dice. Everyone else bets on what the shooter will roll. The dice are real physics: they fly, bounce off the felt and the pyramid-covered back wall, hit each other and tumble until they stop. Whatever the faces show is the roll. Nobody, not even the computer, picks it.<br><br><b>The round.</b> The first roll is the <b>come-out</b>. A 7 or 11 is a natural: Pass Line wins. 2, 3 or 12 is craps: Pass Line loses (Don’t Pass wins on 2 and 3, and pushes on 12). Any other number becomes the <b>point</b> (the puck turns ON). The shooter keeps rolling until they roll the point again (Pass Line wins) or a 7 (a <b>seven out</b>: Pass Line loses, Don’t Pass wins, and the dice go to the next player).<br><br><b>How to throw.</b> Shooters bet on the Pass Line or Don’t Pass first. Then drag up on the table (longer, faster drag = harder throw; drag sideways to aim) or use the strength slider and Throw button.<br><br><b>Bets and payouts</b> (you also keep your chip; wins are rounded down to a whole chip)<br>• <b>Pass / Come</b> 1 to 1. <b>Don’t Pass / Don’t Come</b> 1 to 1 (12 is a push). Pass and Don’t Pass only on a come-out roll; Come and Don’t Come only after a point.<br>• <b>Odds</b> behind a bet that has a point, paid at true odds: 4 or 10 pays 2 to 1, 5 or 9 pays 3 to 2, 6 or 8 pays 6 to 5 (Don’t bets lay the reverse). Up to 3x on 4/10, 4x on 5/9, 5x on 6/8 (laying: up to 6x). Use the Odds buttons. Odds on Come bets are off during a come-out roll (they come back if the bet resolves).<br>• <b>Place</b> 4 or 10 pays 9 to 5, 5 or 9 pays 7 to 5, 6 or 8 pays 7 to 6. They stay up until a 7, and are off during come-out rolls.<br>• <b>Field</b> (one roll): wins on 2, 3, 4, 9, 10, 11, 12. 2 pays double, 12 pays triple, the rest 1 to 1. Loses on 5, 6, 7, 8.<br>• <b>Hardways</b> (4, 6, 8, 10 rolled as a pair): 4 and 10 pay 7 to 1, 6 and 8 pay 9 to 1. They lose on a 7 or when the number comes the easy way. Off during come-out rolls.<br>• <b>One-roll bets</b>: Any seven 4 to 1 • Any craps (2, 3, 12) 7 to 1 • Yo (11) 15 to 1 • Aces (2) 30 to 1 • Ace-deuce (3) 15 to 1 • Boxcars (12) 30 to 1.<br>Undo takes back your last chip; Clear takes back the bets you just made; Take down removes your Place and Hardway bets.`};
 function openRules(game){$('#hT').textContent=GAMES[game].name+' — how to play';$('#hBody').innerHTML=RULES[game];$('#hdlg').showModal()}
 $('#hclose').onclick=()=>$('#hdlg').close();
 $('#homeRules').onclick=()=>openRules($('#gsel').value);
