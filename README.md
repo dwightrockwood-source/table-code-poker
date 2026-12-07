@@ -1,7 +1,15 @@
 # Table Code Poker
 
-A Texas Hold’em game you can play with friends in the browser, or alone against the computer. Create a table, share the four-letter code (or the invite link), and everyone plays from this same page.
+A small card-and-casino game you can play with friends in the browser, or alone against the computer. Create a table, share the four-letter code (or the invite link), and everyone plays from this same page.
 
 Play it here: https://dwightrockwood-source.github.io/table-code-poker/
+
+## Games
+
+- **Texas Hold'em** (no-limit, with side pots)
+- **Blackjack** (dealer stands on all 17, blackjack pays 3 to 2, double, split, insurance)
+- **Roulette** (European or American wheel, every standard bet, a ball that is simulated with real physics)
+
+The host picks the game in the lobby. Computer players can join any game.
 
 Made with AI help.
